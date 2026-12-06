@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1150" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b3aa0" />
+    </marker>
+    <marker id="flechaGris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a99" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1620" height="1150" fill="#faf9fc" />
+
+  <!-- Título -->
+  <text x="810" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#3a2461">
+    CDM Regis — Mapa de navegación
+  </text>
+  <text x="810" y="56" text-anchor="middle" font-size="13" fill="#666">
+    Horas Digitales CDM · public/ (páginas estáticas) · generado 2026-09-20
+  </text>
+
+  <!-- ================= NIVEL 0: Landing ================= -->
+  <g>
+    <rect x="720" y="76" width="180" height="50" rx="14" fill="#39a900" opacity="0.95" />
+    <text x="810" y="106" text-anchor="middle" font-size="14" fill="#fff" font-weight="600">index.html</text>
+  </g>
+
+  <!-- ================= NIVEL 1: Público / Auth ================= -->
+  <g>
+    <rect x="60" y="200" width="190" height="50" rx="14" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="155" y="230" text-anchor="middle" font-size="13" fill="#3a2461">privacidad.html</text>
+
+    <rect x="300" y="200" width="190" height="50" rx="14" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="395" y="223" text-anchor="middle" font-size="13" fill="#3a2461">auth/</text>
+    <text x="395" y="240" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">registrarse.html</text>
+
+    <rect x="540" y="200" width="200" height="50" rx="14" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="640" y="223" text-anchor="middle" font-size="13" fill="#3a2461">auth/</text>
+    <text x="640" y="240" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">iniciar-sesion.html</text>
+
+    <rect x="790" y="200" width="220" height="50" rx="14" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="900" y="223" text-anchor="middle" font-size="13" fill="#3a2461">auth/</text>
+    <text x="900" y="240" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">recuperar-contrasena.html</text>
+
+    <rect x="1060" y="200" width="200" height="50" rx="14" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="1160" y="223" text-anchor="middle" font-size="13" fill="#3a2461">auth/</text>
+    <text x="1160" y="240" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">activar-cuenta.html</text>
+  </g>
+
+  <!-- Flechas nivel 0 -> nivel 1 -->
+  <path d="M770,126 C650,160 500,180 400,200" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+  <path d="M810,126 L810,200 C810,200 800,200 780,200" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+  <path d="M850,126 C900,150 950,170 1000,200" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+  <path d="M760,126 C500,160 250,175 160,200" fill="none" stroke="#8a8a99" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#flechaGris)" />
+
+  <!-- registrarse -> iniciar sesión (tras crear cuenta) -->
+  <path d="M490,225 L540,225" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+  <text x="512" y="217" text-anchor="middle" font-size="10" fill="#555">cuenta creada</text>
+
+  <!-- registrarse -> privacidad (consentimiento obligatorio) -->
+  <path d="M330,200 C270,180 220,160 180,150 L180,250" fill="none" stroke="#8a8a99" stroke-width="1.4" stroke-dasharray="3 3" />
+  <text x="230" y="170" text-anchor="middle" font-size="10" fill="#777">consentimiento (checkbox)</text>
+
+  <!-- iniciar-sesion <-> recuperar-contrasena -->
+  <path d="M740,215 L790,215" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+  <path d="M790,235 L740,235" fill="none" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+
+  <!-- activar-cuenta -> iniciar-sesion -->
+  <path d="M1060,225 L740,225" fill="none" stroke="#8a8a99" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#flechaGris)" />
+  <text x="905" y="270" text-anchor="middle" font-size="10" fill="#777">enlace recibido por correo (código de activación)</text>
+
+  <!-- ================= Divisor de roles ================= -->
+  <line x1="30" y1="320" x2="1590" y2="320" stroke="#ddd" stroke-width="1" />
+  <text x="50" y="312" font-size="12" fill="#999">Autenticado según rol ↓</text>
+
+  <!-- Flecha rol Aprendiz -->
+  <path d="M600,250 C520,300 460,330 420,360" fill="none" stroke="#39a900" stroke-width="2.4" marker-end="url(#flecha)" />
+  <text x="500" y="335" text-anchor="middle" font-size="11" fill="#2c7a00" font-weight="600">rol: Aprendiz</text>
+
+  <!-- Flecha rol Profesional/Admin -->
+  <path d="M700,250 C900,300 980,330 1040,360" fill="none" stroke="#5b3aa0" stroke-width="2.4" marker-end="url(#flecha)" />
+  <text x="960" y="335" text-anchor="middle" font-size="11" fill="#5b3aa0" font-weight="600">rol: Profesional / Administrador</text>
+
+  <!-- ================= PANEL APRENDIZ ================= -->
+  <rect x="60" y="370" width="620" height="340" rx="18" fill="#f2fbee" stroke="#39a900" stroke-dasharray="6 4" />
+  <text x="80" y="398" font-size="15" font-weight="700" fill="#2c7a00">Panel del Aprendiz (public/views/aprendiz/)</text>
+
+  <rect x="110" y="430" width="220" height="50" rx="14" fill="#ffffff" stroke="#39a900" />
+  <text x="220" y="460" text-anchor="middle" font-size="13" fill="#22590a" font-weight="600">dashboard.html</text>
+
+  <rect x="380" y="430" width="260" height="50" rx="14" fill="#ffffff" stroke="#39a900" />
+  <text x="510" y="460" text-anchor="middle" font-size="13" fill="#22590a" font-weight="600">registro-actividades.html</text>
+
+  <rect x="110" y="530" width="220" height="50" rx="14" fill="#ffffff" stroke="#39a900" />
+  <text x="220" y="560" text-anchor="middle" font-size="13" fill="#22590a" font-weight="600">certificado.html</text>
+
+  <rect x="380" y="530" width="260" height="50" rx="14" fill="#ffffff" stroke="#39a900" />
+  <text x="510" y="560" text-anchor="middle" font-size="13" fill="#22590a" font-weight="600">perfil.html</text>
+
+  <!-- hub menú lateral aprendiz -->
+  <circle cx="370" cy="655" r="8" fill="#39a900" />
+  <text x="370" y="680" text-anchor="middle" font-size="10" fill="#2c7a00">menú lateral (todas interconectadas)</text>
+  <path d="M220,480 L365,650" fill="none" stroke="#39a900" stroke-width="1.2" />
+  <path d="M510,480 L375,650" fill="none" stroke="#39a900" stroke-width="1.2" />
+  <path d="M220,530 L368,660" fill="none" stroke="#39a900" stroke-width="1.2" />
+  <path d="M510,530 L372,660" fill="none" stroke="#39a900" stroke-width="1.2" />
+
+  <!-- Cerrar sesión aprendiz -->
+  <path d="M220,430 C160,300 250,150 720,110" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#flechaGris)" />
+  <text x="330" y="150" text-anchor="middle" font-size="10" fill="#c0392b">Cerrar sesión (todas las páginas)</text>
+
+  <!-- ================= PANEL PROFESIONAL / ADMIN ================= -->
+  <rect x="740" y="370" width="840" height="410" rx="18" fill="#f6f1ff" stroke="#5b3aa0" stroke-dasharray="6 4" />
+  <text x="760" y="398" font-size="15" font-weight="700" fill="#5b3aa0">Panel del Profesional / Administrador (public/views/profesional/)</text>
+
+  <rect x="780" y="430" width="220" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="890" y="460" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">participacion.html</text>
+
+  <rect x="1030" y="430" width="260" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="1160" y="460" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">registro-actividades.html</text>
+
+  <rect x="1310" y="430" width="230" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="1425" y="460" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">actividades.html</text>
+
+  <rect x="780" y="530" width="220" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="890" y="560" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">aprendices.html</text>
+
+  <rect x="1030" y="530" width="260" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="1160" y="560" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">programas.html</text>
+
+  <rect x="1310" y="530" width="230" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="1425" y="560" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">fichas.html</text>
+
+  <rect x="780" y="630" width="220" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="890" y="660" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">reportes.html</text>
+
+  <rect x="1030" y="630" width="260" height="50" rx="14" fill="#ffffff" stroke="#5b3aa0" />
+  <text x="1160" y="660" text-anchor="middle" font-size="13" fill="#3a2461" font-weight="600">perfil.html</text>
+
+  <!-- hub menú lateral profesional -->
+  <circle cx="1160" cy="740" r="8" fill="#5b3aa0" />
+  <text x="1160" y="765" text-anchor="middle" font-size="10" fill="#5b3aa0">menú lateral (las 8 páginas están interconectadas)</text>
+  <path d="M890,480 L1155,735" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M1160,480 L1160,735" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M1425,480 L1165,735" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M890,580 L1155,738" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M1160,580 L1160,738" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M1425,580 L1165,738" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M890,630 L1155,741" fill="none" stroke="#5b3aa0" stroke-width="1" />
+  <path d="M1160,630 L1160,741" fill="none" stroke="#5b3aa0" stroke-width="1" />
+
+  <!-- Cerrar sesión profesional -->
+  <path d="M890,430 C900,280 850,150 900,110" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#flechaGris)" />
+  <text x="960" y="200" text-anchor="middle" font-size="10" fill="#c0392b">Cerrar sesión (todas las páginas)</text>
+
+  <!-- ================= Leyenda ================= -->
+  <g>
+    <rect x="60" y="860" width="1500" height="150" rx="12" fill="#ffffff" stroke="#ddd" />
+    <text x="80" y="888" font-size="14" font-weight="700" fill="#333">Leyenda</text>
+
+    <line x1="80" y1="910" x2="120" y2="910" stroke="#5b3aa0" stroke-width="2" marker-end="url(#flecha)" />
+    <text x="130" y="914" font-size="12" fill="#333">Navegación directa (enlace o redirección tras acción exitosa)</text>
+
+    <line x1="80" y1="935" x2="120" y2="935" stroke="#8a8a99" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#flechaGris)" />
+    <text x="130" y="939" font-size="12" fill="#333">Navegación condicional / fuera de la app (correo, consentimiento)</text>
+
+    <circle cx="100" cy="960" r="6" fill="#39a900" />
+    <text x="130" y="964" font-size="12" fill="#333">Hub del menú lateral: todas las páginas del panel son alcanzables entre sí</text>
+
+    <rect x="80" y="978" width="40" height="18" rx="6" fill="#efe6ff" stroke="#8b5cf6" />
+    <text x="130" y="991" font-size="12" fill="#333">Página pública / autenticación</text>
+
+    <rect x="600" y="910" width="40" height="18" rx="6" fill="#ffffff" stroke="#39a900" />
+    <text x="650" y="923" font-size="12" fill="#333">Página del panel Aprendiz</text>
+
+    <rect x="600" y="935" width="40" height="18" rx="6" fill="#ffffff" stroke="#5b3aa0" />
+    <text x="650" y="948" font-size="12" fill="#333">Página del panel Profesional / Administrador</text>
+
+    <text x="600" y="980" font-size="12" fill="#333">Todas las rutas son relativas dentro de public/ (ver docs/API.md para los endpoints REST usados por cada vista).</text>
+  </g>
+</svg>

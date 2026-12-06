@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar contraseña | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/publico.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#form-recuperar">Saltar al formulario</a>
+    <div class="auth-fondo">
+      <div class="auth-tarjeta">
+        <header>
+          <img class="logo" src="../../assets/img/logo-cdm-regis.svg" alt="Horas Digitales CDM" />
+          <h1>Recuperar contraseña</h1>
+          <div class="separador-puntos"><span></span><span></span><span></span></div>
+          <p class="subtitulo">
+            Ingresa el correo electrónico registrado<br />para restablecer la contraseña
+          </p>
+        </header>
+
+        <form id="form-recuperar" novalidate>
+          <div class="campo">
+            <label for="correo">Correo electrónico <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#9993;</span>
+              <input type="email" id="correo" name="correo" required autocomplete="email" />
+            </div>
+            <p class="error-msg">Ingresa un correo electrónico válido.</p>
+          </div>
+
+          <button
+            type="button"
+            id="btn-enviar-codigo"
+            class="btn btn-secundario"
+            style="width: 100%"
+          >
+            Enviar código al correo
+          </button>
+          <p id="estado-codigo" class="subtitulo" aria-live="polite"></p>
+
+          <div class="campo">
+            <label for="codigoVerificacion"
+              >Código de verificación <span class="req">*</span></label
+            >
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input type="text" id="codigoVerificacion" name="codigoVerificacion" required />
+            </div>
+            <p class="error-msg">Este campo es obligatorio.</p>
+          </div>
+
+          <div class="campo">
+            <label for="claveNueva">Nueva contraseña <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input
+                type="password"
+                id="claveNueva"
+                name="claveNueva"
+                data-rol="clave"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                &#128065;
+              </button>
+            </div>
+            <p class="error-msg">Este campo es obligatorio.</p>
+          </div>
+
+          <div class="campo">
+            <label for="claveConfirmar">Confirme la nueva contraseña <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input
+                type="password"
+                id="claveConfirmar"
+                name="claveConfirmar"
+                data-rol="confirmar-clave"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                &#128065;
+              </button>
+            </div>
+            <p class="error-msg">Las contraseñas no coinciden.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primario" style="width: 100%; margin-top: 6px">
+            Confirmar &#10132;
+          </button>
+          <p class="auth-pie">
+            ¿Recordaste tu contraseña?
+            <a href="iniciar-sesion.html" class="btn-texto">Inicia sesión</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('form-recuperar');
+        document.getElementById('btn-enviar-codigo').addEventListener('click', async () => {
+          const correo = document.getElementById('correo').value.trim();
+          if (!correo || !correo.includes('@')) {
+            HDCDM.ui.mostrarToast('Ingresa un correo válido primero.', 'error');
+            return;
+          }
+          const boton = document.getElementById('btn-enviar-codigo');
+          boton.disabled = true;
+          try {
+            const respuesta = await CDM.api.solicitarRecuperacion(correo);
+            document.getElementById('estado-codigo').textContent = respuesta.mensaje;
+            HDCDM.ui.mostrarToast('Revisa tu correo electrónico.', 'exito');
+          } catch (error) {
+            boton.disabled = false;
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(form)) {
+            HDCDM.ui.mostrarToast('Revisa los campos marcados en rojo.', 'error');
+            return;
+          }
+          try {
+            await CDM.api.confirmarRecuperacion({
+              correo: document.getElementById('correo').value.trim(),
+              codigo: document.getElementById('codigoVerificacion').value.trim(),
+              contrasenaNueva: document.getElementById('claveNueva').value,
+            });
+            HDCDM.ui.mostrarToast('Contraseña restablecida con éxito', 'exito');
+            setTimeout(() => {
+              window.location.href = 'iniciar-sesion.html';
+            }, 1300);
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

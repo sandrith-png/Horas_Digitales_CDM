@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Actividad | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html" class="activo"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            ></a
+          >
+          <a href="fichas.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span></a
+          >
+          <a href="reportes.html"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Registro de actividades</h1>
+              <p class="descripcion">
+                Completa la información de la actividad que vas a realizar.
+              </p>
+            </div>
+          </div>
+
+          <section class="panel">
+            <form id="form-actividad" novalidate>
+              <div class="form-grid">
+                <div class="campo">
+                  <label for="codigoActividad">Código de actividad</label>
+                  <div class="input-grupo"><input type="text" id="codigoActividad" readonly /></div>
+                </div>
+                <div class="campo">
+                  <label for="nombreActividad"
+                    >Nombre de la actividad <span class="req">*</span></label
+                  >
+                  <div class="input-grupo"><input type="text" id="nombreActividad" required /></div>
+                  <p class="error-msg">Este campo es obligatorio.</p>
+                </div>
+                <div class="campo" style="grid-row: span 2">
+                  <label for="descripcionActividad">Descripción (opcional)</label>
+                  <div class="input-grupo" style="align-items: flex-start">
+                    <textarea id="descripcionActividad" rows="4"></textarea>
+                  </div>
+                </div>
+                <div class="campo">
+                  <label for="fechaActividad"
+                    >Fecha de la actividad <span class="req">*</span></label
+                  >
+                  <div class="input-grupo"><input type="date" id="fechaActividad" required /></div>
+                  <p class="error-msg">Este campo es obligatorio.</p>
+                </div>
+                <div class="campo">
+                  <label for="horasOtorgadas">Horas otorgadas <span class="req">*</span></label>
+                  <div class="input-grupo">
+                    <input type="number" id="horasOtorgadas" min="1" max="12" required />
+                  </div>
+                  <p class="error-msg">Este campo es obligatorio.</p>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primario">Registrar actividad &#10132;</button>
+            </form>
+          </section>
+        </main>
+      </div>
+
+      <div class="modal-fondo" id="modal-exito-actividad">
+        <div class="modal" style="max-width: 420px">
+          <div class="icono-modal exito" aria-hidden="true">&#9989;</div>
+          <h2 class="exito">¡Actividad registrada correctamente!</h2>
+          <p class="subtitulo-modal">
+            Comparte el siguiente código de validación con los aprendices para que registren su
+            participación.
+          </p>
+          <div class="codigo-generado">
+            <span id="codigo-generado-texto">Código de validación</span>
+            <button type="button" id="btn-copiar-codigo" aria-label="Copiar código">
+              &#128203;
+            </button>
+          </div>
+          <button type="button" class="btn btn-primario" id="btn-cerrar-exito" style="width: 100%">
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('form-actividad');
+        const campoCodigo = document.getElementById('codigoActividad');
+        let codigoValidacion = '';
+
+        async function cargarSiguienteCodigo() {
+          try {
+            const respuesta = await CDM.api.siguientesCodigosActividad();
+            campoCodigo.value = respuesta.datos.codigo;
+            codigoValidacion = respuesta.datos.codigoValidacion;
+          } catch (error) {
+            campoCodigo.value = 'Se asignará al guardar';
+            HDCDM.ui.mostrarToast('No fue posible cargar el siguiente código.', 'error');
+          }
+        }
+
+        cargarSiguienteCodigo();
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(form)) {
+            HDCDM.ui.mostrarToast('Revisa los campos marcados en rojo.', 'error');
+            return;
+          }
+          try {
+            const resultado = await CDM.api.crearActividad({
+              codigo: campoCodigo.value,
+              codigoValidacion,
+              nombre: document.getElementById('nombreActividad').value.trim(),
+              descripcion: document.getElementById('descripcionActividad').value.trim(),
+              fecha: document.getElementById('fechaActividad').value,
+              horas: Number(document.getElementById('horasOtorgadas').value),
+            });
+            const actividad = resultado.datos;
+            campoCodigo.value = actividad.codigo;
+            codigoValidacion = actividad.codigoValidacion;
+            document.getElementById('codigo-generado-texto').textContent = codigoValidacion;
+            document.getElementById('btn-copiar-codigo').dataset.copiar = codigoValidacion;
+            document.getElementById('modal-exito-actividad').classList.add('abierto');
+            await cargarSiguienteCodigo();
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        document.getElementById('btn-copiar-codigo').addEventListener('click', (e) => {
+          HDCDM.ui.copiarTexto(e.currentTarget.dataset.copiar);
+        });
+
+        document.getElementById('btn-cerrar-exito').addEventListener('click', () => {
+          window.location.href = 'actividades.html';
+        });
+      });
+    </script>
+  </body>
+</html>

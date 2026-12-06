@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fichas de Formación | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            ></a
+          >
+          <a href="fichas.html" class="activo"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas</small></span></a
+          >
+          <a href="reportes.html"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Fichas de formación</h1>
+              <p class="descripcion">
+                Consulta las fichas de cada programa de formación y sus fechas de inicio y
+                terminación.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secundario" data-abrir-modal="modal-nueva-ficha">
+              + Nueva ficha
+            </button>
+          </div>
+
+          <section class="panel">
+            <div class="campo" style="max-width: 360px">
+              <label for="buscarFicha" class="visually-hidden">Buscar ficha</label>
+              <div class="input-grupo">
+                <input
+                  type="text"
+                  id="buscarFicha"
+                  placeholder="Buscar por número o programa"
+                /><button type="button" class="boton-busqueda" id="btn-buscar-ficha" aria-label="Buscar ficha">
+                  &#128269;
+                </button>
+              </div>
+            </div>
+
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Número de ficha</th>
+                    <th>Programa de formación</th>
+                    <th>Fecha de inicio</th>
+                    <th>Fecha de finalización</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-fichas"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <div class="modal-fondo" id="modal-nueva-ficha">
+        <div class="modal" style="max-width: 440px">
+          <button class="cerrar-modal" aria-label="Cerrar">&times;</button>
+          <div class="icono-modal" aria-hidden="true">&#128101;</div>
+          <h2>Agregar nueva ficha</h2>
+          <p class="subtitulo-modal">Ingresa la información para registrar la ficha</p>
+          <form id="form-nueva-ficha" novalidate>
+            <div class="campo">
+              <label for="numeroFicha">Número de ficha <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128101;</span
+                ><input type="text" id="numeroFicha" required />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+            <div class="campo">
+              <label for="programaFicha">Programa de formación <span class="req">*</span></label>
+              <div class="input-grupo"><select id="programaFicha" required></select></div>
+              <p class="error-msg">Selecciona un programa.</p>
+            </div>
+            <div class="form-grid">
+              <div class="campo">
+                <label for="fechaInicioFicha">Fecha de inicio</label>
+                <div class="input-grupo"><input type="date" id="fechaInicioFicha" /></div>
+              </div>
+              <div class="campo">
+                <label for="fechaFinFicha">Fecha de fin</label>
+                <div class="input-grupo"><input type="date" id="fechaFinFicha" /></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primario" style="width: 100%">
+              Crear ficha
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let fichas = [];
+        let programas = [];
+        let fichaEditando = null;
+        const modal = document.getElementById('modal-nueva-ficha');
+        const formulario = document.getElementById('form-nueva-ficha');
+        const titulo = modal.querySelector('h2');
+        const botonGuardar = formulario.querySelector('button[type="submit"]');
+        const selectPrograma = document.getElementById('programaFicha');
+
+        async function cargarCatalogos() {
+          const [programasRespuesta, fichasRespuesta] = await Promise.all([
+            CDM.api.programas(),
+            CDM.api.fichas(),
+          ]);
+          programas = programasRespuesta.datos || [];
+          fichas = fichasRespuesta.datos || [];
+          selectPrograma.innerHTML = '<option value="">Selecciona un programa</option>';
+          programas.forEach((programa) => {
+            const opcion = document.createElement('option');
+            opcion.value = programa.id;
+            opcion.textContent = programa.nombre;
+            selectPrograma.appendChild(opcion);
+          });
+          aplicarFiltro();
+        }
+
+        function render(lista) {
+          const cuerpo = document.getElementById('cuerpo-fichas');
+          cuerpo.innerHTML = '';
+          if (!lista.length) {
+            cuerpo.innerHTML =
+              '<tr><td colspan="6" class="estado-vacio">No se encontraron fichas.</td></tr>';
+            return;
+          }
+          lista.forEach((f) => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+          <td><span class="fila-aprendiz"><span class="icono-persona" aria-hidden="true">&#128101;</span> ${f.numero}</span></td>
+          <td>${f.programa}</td>
+          <td>No disponible</td>
+          <td>No disponible</td>
+          <td><span class="badge badge-activo">Activa</span></td>
+          <td class="acciones-fila"><button type="button" class="btn btn-secundario" data-editar="${f.id}">&#9998; Editar</button><button type="button" class="btn eliminar" data-eliminar="${f.id}">&#128465; Eliminar</button></td>`;
+            cuerpo.appendChild(fila);
+          });
+        }
+
+        function aplicarFiltro() {
+          const texto = document.getElementById('buscarFicha').value.toLowerCase();
+          render(
+            fichas.filter(
+              (ficha) =>
+                String(ficha.numero).toLowerCase().includes(texto) ||
+                String(ficha.programa || '').toLowerCase().includes(texto)
+            )
+          );
+        }
+
+        document.getElementById('buscarFicha').addEventListener('input', aplicarFiltro);
+        document.getElementById('btn-buscar-ficha').addEventListener('click', aplicarFiltro);
+
+        document.getElementById('cuerpo-fichas').addEventListener('click', async (evento) => {
+          const editar = evento.target.closest('[data-editar]');
+          const eliminar = evento.target.closest('[data-eliminar]');
+          if (editar) {
+            fichaEditando = fichas.find((ficha) => ficha.id === Number(editar.dataset.editar));
+            if (!fichaEditando) return;
+            titulo.textContent = 'Editar ficha';
+            botonGuardar.textContent = 'Guardar cambios &#10132;';
+            document.getElementById('numeroFicha').value = fichaEditando.numero;
+            selectPrograma.value = fichaEditando.idPrograma;
+            modal.classList.add('abierto');
+          }
+          if (eliminar) {
+            const ficha = fichas.find((item) => item.id === Number(eliminar.dataset.eliminar));
+            if (!ficha || !window.confirm(`¿Deseas eliminar la ficha ${ficha.numero}?`)) return;
+            try {
+              await CDM.api.eliminarFicha(ficha.id);
+              await cargarCatalogos();
+              HDCDM.ui.mostrarToast('Ficha eliminada correctamente.', 'exito');
+            } catch (error) {
+              HDCDM.ui.mostrarToast(error.message, 'error');
+            }
+          }
+        });
+
+        formulario.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(formulario)) {
+            HDCDM.ui.mostrarToast('Revisa los campos marcados en rojo.', 'error');
+            return;
+          }
+          const datosFicha = {
+            numero: document.getElementById('numeroFicha').value.trim(),
+            idPrograma: Number(selectPrograma.value),
+          };
+          try {
+            if (fichaEditando) {
+              await CDM.api.actualizarFicha(fichaEditando.id, datosFicha);
+            } else {
+              await CDM.api.crearFicha(datosFicha);
+            }
+            modal.classList.remove('abierto');
+            fichaEditando = null;
+            titulo.textContent = 'Agregar nueva ficha';
+            botonGuardar.textContent = 'Crear ficha';
+            formulario.reset();
+            await cargarCatalogos();
+            HDCDM.ui.mostrarToast('Ficha guardada correctamente.', 'exito');
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        document.querySelector('[data-abrir-modal="modal-nueva-ficha"]').addEventListener('click', () => {
+          fichaEditando = null;
+          titulo.textContent = 'Agregar nueva ficha';
+          botonGuardar.textContent = 'Crear ficha';
+          formulario.reset();
+        });
+
+        cargarCatalogos().catch((error) => HDCDM.ui.mostrarToast(error.message, 'error'));
+      });
+    </script>
+  </body>
+</html>

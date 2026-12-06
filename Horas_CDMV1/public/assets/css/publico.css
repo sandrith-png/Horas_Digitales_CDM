@@ -1,0 +1,291 @@
+/* ============ Navbar público (Inicio) ============ */
+.hero-wrap {
+  position: relative;
+  overflow: hidden;
+  min-height: 680px;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(234, 246, 227, 0.82) 45%,
+    rgba(241, 236, 251, 0.7) 100%
+  );
+}
+/* Imagen de fondo difuminada al 25% para no competir con el texto del hero. */
+.hero-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../img/Imagen%20de%20fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ondas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ondas svg {
+  width: 100%;
+  height: 100%;
+}
+
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 5vw, 64px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.navbar .logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navbar .logo-area img {
+  height: 64px;
+}
+.navbar nav ul {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.navbar nav a {
+  font-weight: 600;
+  color: var(--texto);
+}
+.navbar nav a.activo {
+  color: var(--morado);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  margin: 34px auto 74px;
+  max-width: 1120px;
+  background: linear-gradient(135deg, var(--verde-mockup), #56d49b 55%, var(--turquesa));
+  border-radius: 8px 34px 8px 34px;
+  padding: 76px 50px 82px;
+  text-align: center;
+  color: var(--texto);
+  box-shadow: 0 24px 50px rgba(57, 169, 0, 0.18);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 800;
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+.hero p {
+  font-size: 1.05rem;
+  margin: 0 0 30px;
+  color: var(--texto);
+}
+.hero .acciones {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.hero .btn {
+  min-width: 160px;
+}
+.hero .btn-primario {
+  background: var(--blanco);
+  color: var(--morado);
+  border: 1.5px solid var(--blanco);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+.hero .btn-secundario {
+  background: var(--lila-mockup);
+  color: #fff;
+  border: none;
+}
+
+.pie-marca {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 60px;
+}
+.pie-marca .tarjeta {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  padding: 16px 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pie-marca .tarjeta img {
+  height: 46px;
+}
+.pie-marca small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.7rem;
+}
+
+/* ============ Tarjetas de autenticación (registro, login, recuperar) ============ */
+.auth-fondo {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--verde-mockup) 0%, #57d39a 45%, var(--turquesa) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.auth-fondo::before,
+.auth-fondo::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.auth-fondo::before {
+  width: 52vw;
+  height: 28vw;
+  left: -16vw;
+  top: -12vw;
+  background: var(--lila-mockup);
+  border-radius: 0 0 55% 45%;
+  transform: rotate(-12deg);
+}
+.auth-fondo::after {
+  width: 48vw;
+  height: 24vw;
+  right: -14vw;
+  bottom: -10vw;
+  background: var(--verde-claro);
+  border-radius: 55% 45% 0 0;
+  transform: rotate(-12deg);
+}
+.auth-tarjeta {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(57, 169, 0, 0.45);
+  border-radius: 8px 28px 8px 28px;
+  max-width: 560px;
+  width: 100%;
+  padding: 38px 44px 44px;
+  box-shadow: 0 22px 48px rgba(38, 51, 42, 0.18);
+}
+.auth-tarjeta.ancho {
+  max-width: 760px;
+}
+.auth-tarjeta header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.auth-tarjeta header img.logo {
+  height: 64px;
+  margin: 0 auto 18px;
+}
+.auth-tarjeta h1 {
+  color: var(--verde);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  letter-spacing: 0.08em;
+}
+.separador-puntos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 6px 0 14px;
+}
+.separador-puntos span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--verde);
+}
+.separador-puntos::before,
+.separador-puntos::after {
+  content: '';
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: var(--borde);
+}
+.auth-tarjeta .subtitulo {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.auth-tarjeta .info-nota {
+  display: flex;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  background: var(--morado-claro);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 4px 0 22px;
+}
+
+.auth-tarjeta.ancho .form-grid {
+  align-items: start;
+  column-gap: 28px;
+  row-gap: 0;
+}
+.auth-tarjeta.ancho .correo-completo {
+  grid-column: 1 / -1;
+}
+.auth-tarjeta.ancho .campo {
+  min-width: 0;
+}
+.auth-tarjeta.ancho .input-grupo {
+  min-height: 50px;
+}
+.auth-tarjeta.ancho .input-grupo input,
+.auth-tarjeta.ancho .input-grupo select {
+  min-height: 48px;
+}
+
+.auth-pie {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.titulo-seccion-publica {
+  text-align: center;
+  padding: 6px 0 24px;
+}
+.titulo-seccion-publica h2 {
+  color: var(--verde);
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .auth-tarjeta {
+    padding: 28px 22px 32px;
+  }
+  .navbar {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .auth-tarjeta.ancho .correo-completo {
+    grid-column: auto;
+  }
+}

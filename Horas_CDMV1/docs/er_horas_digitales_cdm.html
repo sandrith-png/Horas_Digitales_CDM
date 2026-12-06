@@ -1,0 +1,237 @@
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.wrap{padding:12px 16px 16px;background:#ffffff;color:#333333}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 14px}
+.leg{display:flex;align-items:center;gap:7px;font-size:12px;color:#333333}
+.leg-dot{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.nota-pk{display:flex;flex-wrap:wrap;gap:16px;padding:10px 0 0;font-size:11px;color:#333333}
+.nota-item{display:flex;align-items:center;gap:5px}
+.badge-pk{background:#ffffff;color:#3C3489;font-size:10px;font-weight:500;padding:1px 6px;border-radius:3px}
+.badge-fk{background:#ffffff;color:#0C447C;font-size:10px;font-weight:500;padding:1px 6px;border-radius:3px}
+[data-mode=dark] .badge-pk{background:#26215C;color:#CECBF6}
+[data-mode=dark] .badge-fk{background:#042C53;color:#B5D4F4}
+#erd svg{width:100%;height:auto;background:#ffffff}
+#erd svg text{fill:#000000 !important}
+#erd svg .node rect{fill:#ffffff !important;stroke:#333333}
+#erd svg .row-rect-odd rect,#erd svg .row-rect-even rect{fill:#f5f5f5 !important}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Diagrama Entidad-Relación actual de Horas Digitales CDM con 13 tablas</h2>
+
+<div class="leyenda">
+  <div class="leg"><span class="leg-dot" style="background:#534AB7"></span>Autenticación y usuarios</div>
+  <div class="leg"><span class="leg-dot" style="background:#185FA5"></span>Aprendices y formación</div>
+  <div class="leg"><span class="leg-dot" style="background:#0F6E56"></span>Actividades y validación</div>
+  <div class="leg"><span class="leg-dot" style="background:#3B6D11"></span>Participación y horas</div>
+  <div class="leg"><span class="leg-dot" style="background:#854F0B"></span>Certificados y reportes</div>
+  <div class="leg"><span class="leg-dot" style="background:#993C1D"></span>Permisos</div>
+</div>
+
+<div id="erd"></div>
+
+<div class="nota-pk">
+  <span class="nota-item"><span class="badge-pk">PK</span> Clave primaria</span>
+  <span class="nota-item"><span class="badge-fk">FK</span> Clave foránea</span>
+  <span class="nota-item" style="color:var(--text-muted)">Las líneas con círculo extremo indican cardinalidad N:1</span>
+</div>
+</div>
+
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const themeMode = document.documentElement.dataset.mode;
+const dark = themeMode ? themeMode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"anthropic-sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"anthropic-sans", sans-serif',
+    lineColor: '#666666',
+    textColor: '#000000',
+    primaryColor: '#ffffff',
+    primaryBorderColor: '#333333',
+    primaryTextColor: '#000000',
+    tertiaryTextColor: '#000000',
+    attributeBackgroundColorOdd: '#f5f5f5',
+    attributeBackgroundColorEven: '#ffffff',
+  },
+});
+
+const def = `erDiagram
+  USUARIO {
+    int id_usuario PK
+    varchar nombre
+    varchar documento
+    varchar cargo
+    varchar correo
+    varchar contrasena
+    tinyint estado
+    int id_rol FK
+  }
+  ROL {
+    int id_rol PK
+    varchar nombre_rol
+  }
+  PERMISO {
+    int id_permiso PK
+    varchar nombre_permiso
+  }
+  ROL_PERMISO {
+    int id_rol PK, FK
+    int id_permiso PK, FK
+  }
+  RECUPERACION_CONTRASENA {
+    int id_recuperacion PK
+    int id_usuario FK
+    varchar codigo_hash
+    datetime expira_en
+    tinyint usado
+  }
+  APRENDIZ {
+    int id_aprendiz PK
+    varchar documento
+    varchar nombres
+    varchar apellidos
+    varchar correo
+    tinyint estado
+    int id_ficha FK
+  }
+  PROGRAMA_FORMACION {
+    int id_programa PK
+    varchar nombre_programa
+  }
+  FICHA {
+    int id_ficha PK
+    varchar numero_ficha
+    int id_programa FK
+  }
+  ACTIVIDAD {
+    int id_actividad PK
+    varchar codigo_actividad
+    varchar codigo_validacion
+    varchar nombre
+    text descripcion
+    date fecha
+    int horas_otorgadas
+    tinyint estado
+    timestamp creado_en
+    int id_usuario FK
+  }
+  PARTICIPACION {
+    int id_participacion PK
+    int id_aprendiz FK
+    int id_actividad FK
+    datetime fecha_registro
+    varchar estado_participacion
+  }
+  REGISTRO_HORAS {
+    int id_registro PK
+    int horas_aprobadas
+    datetime fecha_registro
+    int id_participacion FK
+  }
+  FIRMA_DIGITAL {
+    int id_firma PK
+    text firma
+    datetime fecha_firma
+    int id_participacion FK
+  }
+  CERTIFICADO {
+    int id_certificado PK
+    date fecha_emision
+    int total_horas
+    varchar estado
+    int id_aprendiz FK
+  }
+
+  USUARIO }o--|| ROL : "pertenece"
+  USUARIO ||--o{ ACTIVIDAD : "registra"
+  USUARIO ||--o{ RECUPERACION_CONTRASENA : "recupera"
+  ROL ||--o{ ROL_PERMISO : "asigna"
+  PERMISO ||--o{ ROL_PERMISO : "permite"
+  PROGRAMA_FORMACION ||--o{ FICHA : "contiene"
+  FICHA ||--o{ APRENDIZ : "asigna"
+  ACTIVIDAD ||--o{ PARTICIPACION : "recibe"
+  APRENDIZ ||--o{ PARTICIPACION : "realiza"
+  PARTICIPACION ||--o| REGISTRO_HORAS : "genera"
+  PARTICIPACION ||--o| FIRMA_DIGITAL : "firma"
+  APRENDIZ ||--o{ CERTIFICADO : "obtiene"
+`;
+
+const { svg } = await mermaid.render('erd-svg', def);
+document.getElementById('erd').innerHTML = svg;
+
+const MOD_COLORS = {
+  USUARIO: '#534AB7',
+  ROL: '#534AB7',
+  RECUPERACION_CONTRASENA: '#534AB7',
+  APRENDIZ: '#185FA5',
+  FICHA: '#185FA5',
+  PROGRAMA_FORMACION: '#185FA5',
+  ACTIVIDAD: '#0F6E56',
+  PARTICIPACION: '#3B6D11',
+  REGISTRO_HORAS: '#3B6D11',
+  FIRMA_DIGITAL: '#3B6D11',
+  CERTIFICADO: '#854F0B',
+  PERMISO: '#993C1D',
+  ROL_PERMISO: '#993C1D',
+};
+
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+
+const allTexts = document.querySelectorAll('#erd svg text');
+allTexts.forEach(t => {
+  const name = t.textContent?.trim();
+  const color = MOD_COLORS[name];
+  if (!color) return;
+  let g = t.parentElement;
+  while (g && !g.classList.contains('node')) g = g.parentElement;
+  if (!g) return;
+  const outerRect = g.querySelector('rect');
+  if (outerRect) {
+    outerRect.setAttribute('stroke', color);
+    outerRect.setAttribute('stroke-width', '2.5');
+  }
+  const tbox = t.getBBox?.();
+  if (!tbox) return;
+  const headerCandidates = g.querySelectorAll('rect, path');
+  headerCandidates.forEach(el => {
+    try {
+      const bbox = el.getBBox();
+      if (bbox.y <= tbox.y && bbox.y + bbox.height >= tbox.y + tbox.height && bbox.height < 40) {
+        el.setAttribute('fill', color);
+        t.setAttribute('fill', '#ffffff');
+        t.setAttribute('font-weight', '600');
+      }
+    } catch(e) {}
+  });
+});
+</script>

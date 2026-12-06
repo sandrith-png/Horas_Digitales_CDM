@@ -1,0 +1,328 @@
+/* ============================================================
+   CDM Regis — Estilos base (reset, botones, formularios, toast)
+   Requiere: colores.css cargado ANTES que este archivo.
+   ============================================================ */
+
+/* Alias de compatibilidad: nombres heredados -> paleta oficial */
+:root {
+  --teal: var(--turquesa);
+  --oscuro: var(--texto);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--fuente);
+  color: var(--texto);
+  background: var(--fondo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transicion-base);
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primario {
+  background: linear-gradient(90deg, var(--verde) 0%, #5ec700 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(57, 169, 0, 0.25);
+}
+.btn-secundario {
+  background: var(--blanco);
+  color: var(--morado);
+  border: 1.5px solid var(--morado);
+}
+.btn-secundario:hover {
+  background: var(--morado-claro);
+}
+
+.btn-morado {
+  background: var(--morado);
+  color: var(--blanco);
+  box-shadow: 0 4px 14px rgba(107, 58, 194, 0.25);
+}
+.btn-morado:hover {
+  background: var(--morado-hover);
+}
+.btn-azul {
+  background: var(--azul);
+  color: var(--blanco);
+}
+.btn .btn-icon-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  transition: transform 0.2s ease;
+}
+.btn:hover .btn-icon-chevron {
+  transform: translateX(3px);
+}
+.btn-texto {
+  background: transparent;
+  color: var(--azul);
+  padding: 8px 4px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+  margin-bottom: 18px;
+}
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+.campo label .req {
+  color: var(--rojo);
+  margin-left: 2px;
+}
+.input-grupo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  background: #fff;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.input-grupo:focus-within {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.15);
+}
+.input-grupo .icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--verde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.input-grupo input,
+.input-grupo select,
+.input-grupo textarea {
+  border: none;
+  outline: none;
+  flex: 1;
+  padding: 11px 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: transparent;
+  color: var(--texto);
+  min-width: 0;
+}
+.input-grupo textarea {
+  padding: 11px 0;
+  resize: vertical;
+}
+.input-grupo button.ver-clave {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  display: flex;
+}
+.input-grupo .boton-busqueda {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--verde);
+  border-radius: 6px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-size: 0.9rem;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+.input-grupo .boton-busqueda:hover {
+  background: var(--verde-hover);
+  transform: translateY(-1px);
+}
+.campo .ayuda {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin-top: 6px;
+}
+.campo .error-msg {
+  font-size: 0.8rem;
+  color: var(--rojo);
+  margin-top: 6px;
+  display: none;
+}
+.campo.invalido .input-grupo {
+  border-color: var(--rojo);
+}
+.campo.invalido .error-msg {
+  display: block;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--oscuro);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 999;
+}
+.toast.mostrar {
+  transform: translateY(0);
+  opacity: 1;
+}
+.toast.exito {
+  background: var(--verde);
+}
+.toast.error {
+  background: var(--rojo);
+}
+
+/* ---------- Estado vacío / badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-warning {
+  background: #fff6e5;
+  color: #e68a00;
+}
+.badge-activo {
+  background: #e7f6e0;
+  color: var(--verde);
+}
+.badge-registrado {
+  background: #e7f6e0;
+  color: var(--verde);
+}
+.badge-error {
+  background: #fdeae8;
+  color: var(--rojo);
+}
+.badge-noparticipo {
+  background: #f1f1f3;
+  color: #777;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--oscuro);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}

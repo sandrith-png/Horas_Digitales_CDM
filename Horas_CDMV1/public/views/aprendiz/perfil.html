@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil de Aprendiz | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del aprendiz">
+          <a href="dashboard.html">
+            <span class="icono-nav" aria-hidden="true">&#9201;</span>
+            <span class="texto-nav">Registro de Horas</span>
+          </a>
+          <a href="registro-actividades.html">
+            <span class="icono-nav" aria-hidden="true">&#128197;</span>
+            <span class="texto-nav">Registro de actividades</span>
+          </a>
+          <a href="certificado.html">
+            <span class="icono-nav" aria-hidden="true">&#128220;</span>
+            <span class="texto-nav">Certificado</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span>
+              Perfil de Aprendiz &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a>
+              <a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion">
+            <span aria-hidden="true">&#8618;</span> Cerrar sesión
+          </a>
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Perfil de Aprendiz</h1>
+              <p class="descripcion">Consulta la información registrada en tu perfil.</p>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-titulo"><h2>&#128100; Información del aprendiz</h2></div>
+            <div class="perfil-info" id="perfil-info"></div>
+            <p class="nota-perfil">
+              Si necesitas actualizar alguno de tus datos, comunícate con el área de bienestar.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const a = HDCDM.datos.obtenerDatos().aprendizActual;
+        const campos = [
+          ['Nombres', a.nombres],
+          ['Apellidos', a.apellidos],
+          ['Tipo de documento', a.tipoDocumento],
+          ['Número de documento', a.numeroDocumento],
+          ['Programa de formación', a.programa],
+          ['Número de ficha', a.ficha],
+          ['Correo electrónico', a.correo],
+          ['Fecha de inicio de la ficha', a.fechaInicioFicha],
+          ['Fecha de finalización de la ficha', a.fechaFinFicha],
+        ];
+        const contenedor = document.getElementById('perfil-info');
+        campos.forEach(([etiqueta, valor]) => {
+          const item = document.createElement('div');
+          item.className = 'item';
+          item.innerHTML = `<label>${etiqueta}</label><div class="valor-perfil">${valor || '—'}</div>`;
+          contenedor.appendChild(item);
+        });
+      });
+    </script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+  </body>
+</html>

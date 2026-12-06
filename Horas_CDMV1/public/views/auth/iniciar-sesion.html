@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/publico.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#form-login">Saltar al formulario</a>
+    <div class="auth-fondo">
+      <div class="auth-tarjeta">
+        <header>
+          <img class="logo" src="../../assets/img/logo-cdm-regis.svg" alt="Horas Digitales CDM" />
+          <h1>Iniciar sesión</h1>
+          <div class="separador-puntos"><span></span><span></span><span></span></div>
+          <p class="subtitulo">Ingresa tus credenciales para acceder<br />a tu cuenta</p>
+        </header>
+
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="correo">Correo electrónico <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#9993;</span>
+              <input type="email" id="correo" name="correo" required autocomplete="email" />
+            </div>
+            <p class="error-msg">Ingresa un correo electrónico válido.</p>
+          </div>
+
+          <div class="campo">
+            <label for="clave">Contraseña <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input
+                type="password"
+                id="clave"
+                name="clave"
+                data-rol="clave"
+                required
+                autocomplete="current-password"
+              />
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                &#128065;
+              </button>
+            </div>
+            <p class="error-msg">Este campo es obligatorio.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primario" style="width: 100%; margin-top: 6px">
+            Ingresar &#10132;
+          </button>
+          <p
+            id="mensaje-login"
+            role="alert"
+            aria-live="assertive"
+            style="display: none; margin: 12px 0 0; color: #b42318; text-align: center"
+          ></p>
+          <p class="auth-pie">
+            <a href="recuperar-contrasena.html" class="btn-texto">¿Olvidaste tu contraseña?</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('form-login');
+        const mensaje = document.getElementById('mensaje-login');
+        const mostrarError = (texto) => {
+          mensaje.textContent = texto;
+          mensaje.style.display = 'block';
+          HDCDM.ui.mostrarToast(texto, 'error');
+        };
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(form)) {
+            HDCDM.ui.mostrarToast('Revisa los campos marcados en rojo.', 'error');
+            return;
+          }
+          try {
+            const respuesta = await CDM.api.iniciarSesion(
+              document.getElementById('correo').value.trim(),
+              document.getElementById('clave').value
+            );
+            const usuario = respuesta.datos.usuario;
+            CDM.api.sesion.guardar(respuesta.datos.token, usuario);
+            HDCDM.ui.mostrarToast('Inicio de sesión exitoso', 'exito');
+            setTimeout(() => {
+              window.location.href =
+                usuario.rol === 'Aprendiz'
+                  ? '../aprendiz/dashboard.html'
+                  : '../profesional/participacion.html';
+            }, 900);
+          } catch (error) {
+            mostrarError(error.message || 'No fue posible conectar con el servidor.');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

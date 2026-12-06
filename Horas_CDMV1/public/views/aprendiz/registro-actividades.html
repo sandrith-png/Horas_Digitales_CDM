@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de actividades | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del aprendiz">
+          <a href="dashboard.html">
+            <span class="icono-nav" aria-hidden="true">&#9201;</span>
+            <span class="texto-nav">Registro de Horas</span>
+          </a>
+          <a href="registro-actividades.html" class="activo">
+            <span class="icono-nav" aria-hidden="true">&#128197;</span>
+            <span class="texto-nav">Registro de actividades</span>
+          </a>
+          <a href="certificado.html">
+            <span class="icono-nav" aria-hidden="true">&#128220;</span>
+            <span class="texto-nav">Certificado</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span>
+              Perfil de Aprendiz &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a>
+              <a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion">
+            <span aria-hidden="true">&#8618;</span> Cerrar sesión
+          </a>
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Registro de actividades</h1>
+              <p class="descripcion">
+                Consulta el historial de actividades en las que has participado y las horas que has
+                acumulado.
+              </p>
+            </div>
+          </div>
+
+          <section class="estadisticas" aria-label="Resumen de actividades registradas">
+            <div class="tarjeta-stat">
+              <div class="icono-stat" aria-hidden="true">&#128101;</div>
+              <div class="valor" id="valor-total-actividades">0</div>
+              <div class="etiqueta">Actividades registradas</div>
+              <p>Total de actividades en las que has participado.</p>
+            </div>
+            <div class="tarjeta-stat">
+              <div class="icono-stat" aria-hidden="true">&#9201;</div>
+              <div class="valor" id="valor-horas-acumuladas">0</div>
+              <div class="etiqueta">Horas acumuladas</div>
+              <p>Horas otorgadas por tus actividades registradas.</p>
+              <div class="barra-progreso">
+                <span id="barra-horas-acumuladas" style="width: 0%"></span>
+              </div>
+            </div>
+            <div class="tarjeta-stat">
+              <div class="icono-stat" aria-hidden="true">&#127919;</div>
+              <div class="valor" id="valor-horas-restantes">0</div>
+              <div class="etiqueta">Horas restantes</div>
+              <p>Horas que te faltan para completar las 40 horas.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-titulo"><h2>Historial de Actividades</h2></div>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Código de actividad</th>
+                    <th>Nombre</th>
+                    <th>Fecha de registro</th>
+                    <th>Horas otorgadas</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-actividades"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <div class="flotante">
+        <button
+          type="button"
+          data-abrir-modal="modal-registrar-horas"
+          aria-label="Registrar participación"
+        >
+          +
+        </button>
+        <span>Registrar<br />participación</span>
+      </div>
+
+      <div class="modal-fondo" id="modal-registrar-horas">
+        <div class="modal">
+          <button class="cerrar-modal" aria-label="Cerrar">&times;</button>
+          <div class="icono-modal" aria-hidden="true">&#9989;</div>
+          <h2>Registrar horas</h2>
+          <p class="subtitulo-modal">
+            Ingresa el código de validación proporcionado por el profesional para registrar tu
+            participación.
+          </p>
+          <form id="form-registrar-horas" novalidate>
+            <div class="campo">
+              <label for="codigoValidacion"
+                >Ingresar código de validación <span class="req">*</span></label
+              >
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128274;</span>
+                <input
+                  type="text"
+                  id="codigoValidacion"
+                  name="codigoValidacion"
+                  required
+                  placeholder="Ej: A1C1-TI13-S1R4-B83B"
+                />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+            <p
+              style="
+                font-size: 0.8rem;
+                color: var(--texto-suave);
+                display: flex;
+                gap: 6px;
+                margin: 0 0 18px;
+              "
+            >
+              <span aria-hidden="true">&#9432;</span> El código de validación tiene una duración
+              limitada.
+            </p>
+            <button type="submit" class="btn btn-primario" style="width: 100%">
+              Registrar horas &#10132;
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const cuerpo = document.getElementById('cuerpo-tabla-actividades');
+
+        function badgeEstado(estado) {
+          if (estado === 'Asistió') return '<span class="badge badge-activo">Asistió</span>';
+          return `<span class="badge badge-error">${estado || 'Pendiente'}</span>`;
+        }
+
+        function renderHistorial(historial) {
+          if (!historial.length) {
+            cuerpo.innerHTML =
+              '<tr><td colspan="5" class="estado-vacio">Aún no has registrado actividades.</td></tr>';
+            return;
+          }
+          cuerpo.innerHTML = '';
+          historial.forEach((registro) => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+          <td>${registro.codigoActividad}</td>
+          <td>${registro.actividad}</td>
+          <td>${registro.fechaRegistro}</td>
+          <td>${registro.horas}</td>
+          <td>${badgeEstado(registro.estado)}</td>`;
+            cuerpo.appendChild(fila);
+          });
+        }
+
+        let perfil;
+        try {
+          perfil = (await CDM.api.perfil()).datos;
+          const resumen = (await CDM.api.horasAprendiz(perfil.aprendiz.id)).datos;
+          document.getElementById('valor-total-actividades').textContent = resumen.historial.length;
+          document.getElementById('valor-horas-acumuladas').textContent = resumen.horasAcumuladas;
+          document.getElementById('valor-horas-restantes').textContent = resumen.horasPendientes;
+          document.getElementById('barra-horas-acumuladas').style.width = resumen.porcentaje + '%';
+          renderHistorial(resumen.historial);
+        } catch (error) {
+          cuerpo.innerHTML = '<tr><td colspan="5" class="estado-vacio">No fue posible cargar tu historial.</td></tr>';
+          HDCDM.ui.mostrarToast(error.message, 'error');
+          return;
+        }
+
+        const form = document.getElementById('form-registrar-horas');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(form)) {
+            HDCDM.ui.mostrarToast('Ingresa el código de validación.', 'error');
+            return;
+          }
+          const codigoIngresado = document
+            .getElementById('codigoValidacion')
+            .value.trim()
+            .toUpperCase();
+          try {
+            await CDM.api.registrarParticipacion({
+              documento: perfil.aprendiz.documento,
+              codigoActividad: codigoIngresado,
+            });
+            HDCDM.ui.mostrarToast('¡Horas registradas correctamente!', 'exito');
+            document.getElementById('modal-registrar-horas').classList.remove('abierto');
+            setTimeout(() => window.location.reload(), 700);
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

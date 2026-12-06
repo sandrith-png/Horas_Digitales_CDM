@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actividades Registradas | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html" class="activo"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            ></a
+          >
+          <a href="fichas.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span></a
+          >
+          <a href="reportes.html"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Actividades Registradas</h1>
+              <p class="descripcion">
+                Consulta todas las actividades de bienestar registradas en el sistema.
+              </p>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="filtros">
+              <div class="campo" style="margin: 0">
+                <label for="buscarActividad">Buscar actividad</label>
+                <div class="input-grupo">
+                  <input type="text" id="buscarActividad" placeholder="Nombre o código" />
+                  <button type="button" class="boton-busqueda" id="btn-buscar-actividad" aria-label="Buscar actividad">
+                    &#128269;
+                  </button>
+                </div>
+              </div>
+              <div class="campo" style="margin: 0">
+                <label for="fechaDesde">Fecha desde</label>
+                <div class="input-grupo"><input type="date" id="fechaDesde" /></div>
+              </div>
+              <div class="campo" style="margin: 0">
+                <label for="fechaHasta">Fecha hasta</label>
+                <div class="input-grupo"><input type="date" id="fechaHasta" /></div>
+              </div>
+              <div class="campo" style="margin: 0">
+                <label for="filtroEstado">Estado</label>
+                <div class="input-grupo">
+                  <select id="filtroEstado">
+                    <option value="">Todos</option>
+                    <option value="activa">Activa</option>
+                    <option value="finalizada">Finalizada</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Código de actividad</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Horas otorgadas</th>
+                    <th>Profesional responsable</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-actividades"></tbody>
+              </table>
+            </div>
+            <p class="paginacion"><span class="resumen" id="resumen-actividades"></span></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-editar-actividad">
+      <div class="modal" style="max-width: 560px">
+        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+        <div class="icono-modal" aria-hidden="true">&#9998;</div>
+        <h2>Editar actividad</h2>
+        <p class="subtitulo-modal">Actualiza la información de la actividad seleccionada.</p>
+        <form id="form-editar-actividad" novalidate>
+          <div class="campo">
+            <label for="editar-nombre-actividad">Nombre de la actividad <span class="req">*</span></label>
+            <div class="input-grupo">
+              <input type="text" id="editar-nombre-actividad" required />
+            </div>
+            <p class="error-msg">Indica el nombre de la actividad.</p>
+          </div>
+          <div class="campo">
+            <label for="editar-descripcion-actividad">Descripción</label>
+            <div class="input-grupo">
+              <textarea id="editar-descripcion-actividad" rows="3"></textarea>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="editar-fecha-actividad">Fecha <span class="req">*</span></label>
+              <div class="input-grupo">
+                <input type="date" id="editar-fecha-actividad" required />
+              </div>
+              <p class="error-msg">Indica la fecha.</p>
+            </div>
+            <div class="campo">
+              <label for="editar-horas-actividad">Horas otorgadas <span class="req">*</span></label>
+              <div class="input-grupo">
+                <input type="number" id="editar-horas-actividad" min="1" max="40" required />
+              </div>
+              <p class="error-msg">Indica las horas otorgadas.</p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primario" style="width: 100%">Guardar cambios</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let actividades = [];
+        let actividadEditando = null;
+        const modalEdicion = document.getElementById('modal-editar-actividad');
+        const formularioEdicion = document.getElementById('form-editar-actividad');
+
+        function render(lista) {
+          const cuerpo = document.getElementById('cuerpo-actividades');
+          cuerpo.innerHTML = '';
+          if (!lista.length) {
+            cuerpo.innerHTML =
+              '<tr><td colspan="7" class="estado-vacio">No se encontraron actividades con los filtros aplicados.</td></tr>';
+          } else {
+            lista.forEach((act) => {
+              const fila = document.createElement('tr');
+              fila.innerHTML = `<td>${act.codigo}</td><td>${act.nombre}</td><td>${act.descripcion || ''}</td><td>${act.fecha}</td><td>${act.horas}</td><td>${act.profesional || ''}</td><td class="acciones-fila"><button type="button" data-editar="${act.id}" title="Editar actividad" aria-label="Editar actividad">&#9998; Editar</button><button type="button" class="eliminar" data-eliminar="${act.id}" title="Eliminar actividad" aria-label="Eliminar actividad">&#128465; Eliminar</button></td>`;
+              fila.dataset.id = act.id;
+              fila.title = act.estado ? 'Activa' : 'Inactiva';
+              cuerpo.appendChild(fila);
+            });
+          }
+          document.getElementById('resumen-actividades').textContent =
+            `Mostrando 1 a ${lista.length} de ${lista.length} actividades`;
+        }
+
+        async function cargar() {
+          try {
+            const respuesta = await CDM.api.actividades({ limite: 100 });
+            actividades = respuesta.datos || [];
+            aplicarFiltros();
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        }
+
+        function editar(act) {
+          actividadEditando = act;
+          document.getElementById('editar-nombre-actividad').value = act.nombre || '';
+          document.getElementById('editar-descripcion-actividad').value = act.descripcion || '';
+          document.getElementById('editar-fecha-actividad').value = act.fecha || '';
+          document.getElementById('editar-horas-actividad').value = act.horas || '';
+          modalEdicion.classList.add('abierto');
+        }
+
+        formularioEdicion.addEventListener('submit', async (evento) => {
+          evento.preventDefault();
+          if (!actividadEditando || !HDCDM.ui.validarFormulario(formularioEdicion)) return;
+          try {
+            await CDM.api.actualizarActividad(actividadEditando.id, {
+              nombre: document.getElementById('editar-nombre-actividad').value.trim(),
+              descripcion: document.getElementById('editar-descripcion-actividad').value.trim(),
+              fecha: document.getElementById('editar-fecha-actividad').value,
+              horas: Number(document.getElementById('editar-horas-actividad').value),
+            });
+            modalEdicion.classList.remove('abierto');
+            actividadEditando = null;
+            await cargar();
+            HDCDM.ui.mostrarToast('Actividad actualizada correctamente.', 'exito');
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        async function eliminar(act) {
+          if (
+            !window.confirm(
+              `¿Deseas eliminar definitivamente la actividad "${act.nombre}"? Esta acción no se puede deshacer.`
+            )
+          )
+            return;
+          try {
+            await CDM.api.eliminarActividad(act.id);
+            await cargar();
+            HDCDM.ui.mostrarToast('Actividad eliminada correctamente.', 'exito');
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        }
+
+        function aplicarFiltros() {
+          const texto = document.getElementById('buscarActividad').value.toLowerCase();
+          const desde = document.getElementById('fechaDesde').value;
+          const hasta = document.getElementById('fechaHasta').value;
+          const estado = document.getElementById('filtroEstado').value;
+          const filtradas = actividades.filter((act) => {
+            const coincideTexto =
+              !texto ||
+              act.nombre.toLowerCase().includes(texto) || act.codigo.toLowerCase().includes(texto);
+            const coincideDesde = !desde || act.fecha >= desde;
+            const coincideHasta = !hasta || act.fecha <= hasta;
+            const coincideEstado = !estado || (estado === 'activa' ? act.estado : !act.estado);
+            return coincideTexto && coincideDesde && coincideHasta && coincideEstado;
+          });
+          render(filtradas);
+        }
+
+        document.getElementById('btn-buscar-actividad').addEventListener('click', aplicarFiltros);
+        ['buscarActividad', 'fechaDesde', 'fechaHasta', 'filtroEstado'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', aplicarFiltros);
+          document.getElementById(id).addEventListener('change', aplicarFiltros);
+        });
+        document.getElementById('cuerpo-actividades').addEventListener('click', (evento) => {
+          const editarBoton = evento.target.closest('[data-editar]');
+          const eliminarBoton = evento.target.closest('[data-eliminar]');
+          if (editarBoton) {
+            const actividad = actividades.find((item) => item.id === Number(editarBoton.dataset.editar));
+            if (actividad) editar(actividad);
+          }
+          if (eliminarBoton) {
+            const actividad = actividades.find((item) => item.id === Number(eliminarBoton.dataset.eliminar));
+            if (actividad) eliminar(actividad);
+          }
+        });
+        cargar();
+      });
+    </script>
+    <script src="../../assets/js/validation.js"></script>
+  </body>
+</html>

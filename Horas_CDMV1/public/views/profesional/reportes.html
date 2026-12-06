@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            ></a
+          >
+          <a href="fichas.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span></a
+          >
+          <a href="reportes.html" class="activo"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Generar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Reportes</h1>
+              <p class="descripcion">
+                Consulta y analiza la información registrada en el sistema. Exporta los datos para
+                un análisis detallado.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secundario" id="btn-exportar">
+              &#11015; Exportar datos
+            </button>
+          </div>
+
+          <section class="panel">
+            <div class="panel-titulo"><h2>Resumen general del periodo</h2></div>
+            <div class="resumen-cards">
+              <div class="mini-stat">
+                <div class="icono-stat" style="background: var(--morado)" aria-hidden="true">
+                  &#128220;
+                </div>
+                <div class="valor" id="valor-certificados"></div>
+                <div class="etiqueta">Certificados generados<br />en el periodo</div>
+              </div>
+              <div class="mini-stat">
+                <div class="icono-stat" style="background: var(--verde)" aria-hidden="true">
+                  &#128197;
+                </div>
+                <div class="valor" id="valor-actividades-realizadas"></div>
+                <div class="etiqueta">Actividades realizadas<br />en el periodo</div>
+              </div>
+              <div class="mini-stat">
+                <div class="icono-stat" style="background: var(--azul)" aria-hidden="true">
+                  &#9201;
+                </div>
+                <div class="valor" id="valor-horas-registradas"></div>
+                <div class="etiqueta">Horas registradas<br />en el periodo</div>
+              </div>
+              <div class="mini-stat">
+                <div class="icono-stat" style="background: var(--teal)" aria-hidden="true">
+                  &#128101;
+                </div>
+                <div class="valor" id="valor-profesionales-activos"></div>
+                <div class="etiqueta">Profesionales activos<br />en el periodo</div>
+              </div>
+            </div>
+
+            <div class="dos-columnas">
+              <div>
+                <h3 style="color: var(--morado); font-size: 1rem">
+                  Certificados generados por aprendices
+                </h3>
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Aprendiz</th>
+                      <th>Programa de formación</th>
+                      <th>Fecha de Certificación</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-certificados"></tbody>
+                </table>
+              </div>
+
+              <div>
+                <h3 style="color: var(--morado); font-size: 1rem">Estadísticas de Actividades</h3>
+                <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+                  <svg
+                    id="grafico-dona"
+                    width="180"
+                    height="180"
+                    viewBox="0 0 180 180"
+                    role="img"
+                    aria-label="Gráfico de tipos de actividades"
+                  ></svg>
+                  <ul
+                    class="lista-leyenda"
+                    id="leyenda-dona"
+                    style="flex: 1; min-width: 200px"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 28px">
+              <h3 style="color: var(--morado); font-size: 1rem">
+                Actividades realizadas por profesional
+              </h3>
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Profesional</th>
+                    <th>Actividades</th>
+                    <th>Horas Registradas</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-por-profesional"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const datos = HDCDM.datos.obtenerDatos();
+        const r = datos.reportes;
+
+        document.getElementById('valor-certificados').textContent = r.certificadosGenerados;
+        document.getElementById('valor-actividades-realizadas').textContent =
+          r.actividadesRealizadas;
+        document.getElementById('valor-horas-registradas').textContent = r.horasRegistradas;
+        document.getElementById('valor-profesionales-activos').textContent = r.profesionalesActivos;
+
+        const tablaCert = document.getElementById('tabla-certificados');
+        r.certificados.forEach((c) => {
+          const fila = document.createElement('tr');
+          fila.innerHTML = `<td>${c.aprendiz}</td><td>${c.programa}</td><td>${c.fecha}</td>`;
+          tablaCert.appendChild(fila);
+        });
+
+        const tablaProf = document.getElementById('tabla-por-profesional');
+        r.actividadesPorProfesional.forEach((p) => {
+          const fila = document.createElement('tr');
+          fila.innerHTML = `<td>${p.profesional}</td><td>${p.actividades}</td><td>${p.horas}</td>`;
+          tablaProf.appendChild(fila);
+        });
+
+        // Gráfico de dona en SVG puro
+        const datosGrafico = r.estadisticasActividades;
+        const total = datosGrafico.reduce((acc, d) => acc + d.valor, 0);
+        const cx = 90,
+          cy = 90,
+          radio = 70,
+          grosor = 26;
+        const svg = document.getElementById('grafico-dona');
+        let anguloAcumulado = -90;
+
+        function coordenadas(angulo) {
+          const rad = (Math.PI / 180) * angulo;
+          return [cx + radio * Math.cos(rad), cy + radio * Math.sin(rad)];
+        }
+
+        datosGrafico.forEach((d) => {
+          const porcentaje = d.valor / total;
+          const anguloInicial = anguloAcumulado;
+          const anguloFinal = anguloAcumulado + porcentaje * 360;
+          const [x1, y1] = coordenadas(anguloInicial);
+          const [x2, y2] = coordenadas(anguloFinal);
+          const granArco = anguloFinal - anguloInicial > 180 ? 1 : 0;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} ${y1} A ${radio} ${radio} 0 ${granArco} 1 ${x2} ${y2}`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', d.color);
+          path.setAttribute('stroke-width', grosor);
+          svg.appendChild(path);
+          anguloAcumulado = anguloFinal;
+        });
+
+        const textoTotal = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textoTotal.setAttribute('x', cx);
+        textoTotal.setAttribute('y', cy - 4);
+        textoTotal.setAttribute('text-anchor', 'middle');
+        textoTotal.setAttribute('font-size', '26');
+        textoTotal.setAttribute('font-weight', '800');
+        textoTotal.setAttribute('fill', '#1c2430');
+        textoTotal.textContent = total;
+        svg.appendChild(textoTotal);
+        const textoEtiqueta = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textoEtiqueta.setAttribute('x', cx);
+        textoEtiqueta.setAttribute('y', cy + 16);
+        textoEtiqueta.setAttribute('text-anchor', 'middle');
+        textoEtiqueta.setAttribute('font-size', '11');
+        textoEtiqueta.setAttribute('fill', '#5b6573');
+        textoEtiqueta.textContent = 'Total';
+        svg.appendChild(textoEtiqueta);
+
+        const leyenda = document.getElementById('leyenda-dona');
+        datosGrafico.forEach((d) => {
+          const li = document.createElement('li');
+          const pct = ((d.valor / total) * 100).toFixed(1);
+          li.innerHTML = `<span class="punto" style="background:${d.color};"></span> ${d.nombre} <span class="pct">${d.valor} (${pct}%)</span>`;
+          leyenda.appendChild(li);
+        });
+
+        document.getElementById('btn-exportar').addEventListener('click', () => {
+          try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const margen = 40;
+            let y = 50;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.setTextColor(43, 26, 79);
+            doc.text('CDM Regis — Reporte general de bienestar', margen, y);
+            y += 20;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(100, 100, 100);
+            doc.text(`Generado: ${new Date().toLocaleString('es-CO')}`, margen, y);
+            y += 24;
+
+            doc.setTextColor(20, 20, 20);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text('Resumen general del periodo', margen, y);
+            y += 18;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            const resumen = [
+              `Certificados generados: ${r.certificadosGenerados}`,
+              `Actividades realizadas: ${r.actividadesRealizadas}`,
+              `Horas registradas: ${r.horasRegistradas}`,
+              `Profesionales activos: ${r.profesionalesActivos}`,
+            ];
+            resumen.forEach((linea) => {
+              doc.text(`• ${linea}`, margen, y);
+              y += 16;
+            });
+            y += 10;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text('Certificados generados por aprendices', margen, y);
+            y += 18;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            r.certificados.forEach((c) => {
+              if (y > 760) {
+                doc.addPage();
+                y = 50;
+              }
+              doc.text(`${c.aprendiz} — ${c.programa} — ${c.fecha}`, margen, y);
+              y += 14;
+            });
+            y += 10;
+
+            if (y > 700) {
+              doc.addPage();
+              y = 50;
+            }
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text('Actividades realizadas por profesional', margen, y);
+            y += 18;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            r.actividadesPorProfesional.forEach((p) => {
+              if (y > 760) {
+                doc.addPage();
+                y = 50;
+              }
+              doc.text(`${p.profesional} — ${p.actividades} actividades — ${p.horas} horas`, margen, y);
+              y += 14;
+            });
+            y += 10;
+
+            if (y > 700) {
+              doc.addPage();
+              y = 50;
+            }
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text('Estadísticas de actividades', margen, y);
+            y += 18;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            const totalGrafico = datosGrafico.reduce((acc, d) => acc + d.valor, 0);
+            datosGrafico.forEach((d) => {
+              const pct = ((d.valor / totalGrafico) * 100).toFixed(1);
+              doc.text(`${d.nombre}: ${d.valor} (${pct}%)`, margen, y);
+              y += 14;
+            });
+
+            const nombreArchivo = `reporte-cdm-${new Date().toISOString().slice(0, 10)}.pdf`;
+            doc.save(nombreArchivo);
+            HDCDM.ui.mostrarToast('Reporte exportado en PDF correctamente.', 'exito');
+          } catch (error) {
+            HDCDM.ui.mostrarToast('No fue posible generar el PDF del reporte.', 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

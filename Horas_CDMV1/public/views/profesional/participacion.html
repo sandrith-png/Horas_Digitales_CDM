@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Participación | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html" class="activo">
+            <span class="icono-nav" aria-hidden="true">&#128100;</span>
+            <span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            >
+          </a>
+          <a href="registro-actividades.html">
+            <span class="icono-nav" aria-hidden="true">&#9989;</span>
+            <span class="texto-nav">Registro de actividades<small>Crear actividades</small></span>
+          </a>
+          <a href="actividades.html">
+            <span class="icono-nav" aria-hidden="true">&#128203;</span>
+            <span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            >
+          </a>
+          <a href="aprendices.html">
+            <span class="icono-nav" aria-hidden="true">&#128101;</span>
+            <span class="texto-nav">Aprendices<small>Gestionar aprendices registrados</small></span>
+          </a>
+          <a href="programas.html">
+            <span class="icono-nav" aria-hidden="true">&#127891;</span>
+            <span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            >
+          </a>
+          <a href="fichas.html">
+            <span class="icono-nav" aria-hidden="true">&#128203;</span>
+            <span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span>
+          </a>
+          <a href="reportes.html">
+            <span class="icono-nav" aria-hidden="true">&#128200;</span>
+            <span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span>
+          </a>
+        </nav>
+
+        <div class="codigos-activos">
+          <h3><span class="punto"></span> Códigos activos</h3>
+          <div id="lista-codigos-activos"></div>
+        </div>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span>
+              Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a>
+              <a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion">
+            <span aria-hidden="true">&#8618;</span> Cerrar sesión
+          </a>
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Participación</h1>
+              <p class="descripcion">
+                Consulta o modifica la información de las actividades que has realizado
+                recientemente.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secundario"
+              data-abrir-modal="modal-validar-codigos"
+            >
+              Códigos
+            </button>
+          </div>
+
+          <div class="dos-columnas" style="margin-bottom: 26px">
+            <section class="panel" style="margin-bottom: 0">
+              <div class="panel-titulo"><h2>Participación por Actividad &#128101;</h2></div>
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Actividad</th>
+                    <th>Aprendices que registraron su participación</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-participacion-actividad"></tbody>
+                <tfoot>
+                  <tr style="font-weight: 700; color: var(--morado)">
+                    <td>Total</td>
+                    <td id="total-participacion-actividad"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </section>
+
+            <section class="panel" style="margin-bottom: 0">
+              <div class="panel-titulo"><h2>Participación por Ficha &#128101;</h2></div>
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Número de ficha</th>
+                    <th>Aprendices que registraron su participación</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-participacion-ficha"></tbody>
+                <tfoot>
+                  <tr style="font-weight: 700; color: var(--morado)">
+                    <td>Total</td>
+                    <td id="total-participacion-ficha"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-titulo">
+              <h2>Registro de participación por actividad y ficha</h2>
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--texto-suave);
+                display: flex;
+                gap: 6px;
+                margin-top: -4px;
+              "
+            >
+              <span aria-hidden="true">&#9432;</span> Aquí puedes ajustar las horas registradas de
+              los aprendices en caso de que no hayan participado o hayan tenido inconvenientes con
+              el código.
+            </p>
+
+            <form class="filtros" id="form-filtros-participacion" style="margin-top: 18px">
+              <div class="campo" style="margin: 0">
+                <label for="filtroActividad">Actividad</label>
+                <div class="input-grupo">
+                  <select id="filtroActividad">
+                    <option>Orientación al cliente</option>
+                    <option>Trabajo en equipo</option>
+                    <option>Comunicación efectiva</option>
+                  </select>
+                </div>
+              </div>
+              <div class="campo" style="margin: 0">
+                <label for="filtroFecha">Fecha de la actividad</label>
+                <div class="input-grupo">
+                  <input type="date" id="filtroFecha" value="2026-05-22" />
+                </div>
+              </div>
+              <div class="campo" style="margin: 0">
+                <label for="filtroFicha">Ficha</label>
+                <div class="input-grupo">
+                  <select id="filtroFicha">
+                    <option>3230984</option>
+                    <option>3230985</option>
+                  </select>
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-secundario"
+                style="height: 46px; align-self: end"
+              >
+                &#128269; Aplicar filtros
+              </button>
+            </form>
+
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Aprendiz</th>
+                    <th>Número de documento</th>
+                    <th>Ficha</th>
+                    <th>Horas registradas</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-registros-participacion"></tbody>
+              </table>
+            </div>
+            <div class="paginacion">
+              <span class="resumen">Mostrando 1 a 5 de 28 aprendices</span>
+              <button aria-label="Anterior">&#8249;</button>
+              <button class="activo">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button aria-label="Siguiente">&#8250;</button>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Modal: códigos de validación -->
+      <div class="modal-fondo" id="modal-validar-codigos">
+        <div class="modal" style="max-width: 460px">
+          <button class="cerrar-modal" aria-label="Cerrar">&times;</button>
+          <div class="icono-modal exito" aria-hidden="true">&#9989;</div>
+          <h2 class="exito">Códigos de validación</h2>
+          <p class="subtitulo-modal">
+            Los códigos de validación tienen una vigencia de 8 horas desde su creación. Pasado ese
+            tiempo pasan a la pestaña de vencidos.
+          </p>
+          <div class="tabs-codigos" role="tablist" style="display: flex; gap: 8px; margin: 16px 0">
+            <button
+              type="button"
+              class="btn btn-secundario tab-codigo activo"
+              data-tab-codigo="activos"
+              style="flex: 1"
+            >
+              Códigos activos
+            </button>
+            <button
+              type="button"
+              class="btn btn-secundario tab-codigo"
+              data-tab-codigo="vencidos"
+              style="flex: 1"
+            >
+              Códigos vencidos
+            </button>
+          </div>
+          <div id="lista-codigos-modal-activos" style="text-align: left"></div>
+          <div id="lista-codigos-modal-vencidos" style="text-align: left; display: none"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const datos = HDCDM.datos.obtenerDatos();
+
+        // Sidebar y modal: códigos de validación (activos y vencidos).
+        const lista = document.getElementById('lista-codigos-activos');
+        const listaModalActivos = document.getElementById('lista-codigos-modal-activos');
+        const listaModalVencidos = document.getElementById('lista-codigos-modal-vencidos');
+
+        function crearItemCodigo(c, vencido) {
+          const item = document.createElement('div');
+          item.className = 'codigo-item';
+          const etiquetaEstado = vencido
+            ? '<span class="badge badge-error" style="margin-top:4px;">Vencido</span>'
+            : '<span class="badge badge-activo" style="margin-top:4px;">Activo</span>';
+          const fechaCreacion = c.creadoEn || c.creado || c.fecha || 'Disponible ahora';
+          item.innerHTML = `<span class="clave">${c.codigoValidacion || c.codigo}</span><span class="fecha">Creado: ${fechaCreacion}</span> ${etiquetaEstado}`;
+          return item;
+        }
+
+        function cargarCodigos() {
+          CDM.api
+            .actividades({ limite: 100 })
+            .then((respuesta) => {
+              const actividades = respuesta.datos || [];
+              lista.innerHTML = '';
+              listaModalActivos.innerHTML = '';
+              listaModalVencidos.innerHTML = '';
+              actividades.forEach((actividad) => {
+                if (!actividad.estado) return;
+                const vencido = Boolean(actividad.codigoVencido);
+                if (!vencido) lista.appendChild(crearItemCodigo(actividad, false));
+                const destino = vencido ? listaModalVencidos : listaModalActivos;
+                destino.appendChild(crearItemCodigo(actividad, vencido));
+              });
+              if (!listaModalActivos.children.length) {
+                listaModalActivos.innerHTML =
+                  '<p class="subtitulo-modal">No hay códigos activos en este momento.</p>';
+              }
+              if (!listaModalVencidos.children.length) {
+                listaModalVencidos.innerHTML =
+                  '<p class="subtitulo-modal">No hay códigos vencidos.</p>';
+              }
+            })
+            .catch(() => {
+              datos.codigosActivos.forEach((c) => {
+                lista.appendChild(crearItemCodigo(c, false));
+                listaModalActivos.appendChild(crearItemCodigo(c, false));
+              });
+            });
+        }
+        cargarCodigos();
+
+        document.querySelectorAll('.tab-codigo').forEach((boton) => {
+          boton.addEventListener('click', () => {
+            document.querySelectorAll('.tab-codigo').forEach((b) => b.classList.remove('activo'));
+            boton.classList.add('activo');
+            const mostrarVencidos = boton.dataset.tabCodigo === 'vencidos';
+            listaModalActivos.style.display = mostrarVencidos ? 'none' : 'block';
+            listaModalVencidos.style.display = mostrarVencidos ? 'block' : 'none';
+          });
+        });
+
+        // Participación por actividad
+        const tablaAct = document.getElementById('tabla-participacion-actividad');
+        CDM.api
+          .reportePorActividad()
+          .then((respuesta) => {
+            const filas = respuesta.datos || [];
+            let totalAct = 0;
+            filas.forEach((p) => {
+              totalAct += Number(p.aprendices);
+              const fila = document.createElement('tr');
+              fila.innerHTML = `<td>${p.actividad}</td><td>${p.aprendices}</td>`;
+              tablaAct.appendChild(fila);
+            });
+            document.getElementById('total-participacion-actividad').textContent = totalAct;
+          })
+          .catch((error) => HDCDM.ui.mostrarToast(error.message, 'error'));
+
+        // Participación por ficha
+        const tablaFicha = document.getElementById('tabla-participacion-ficha');
+        CDM.api
+          .reportePorFicha()
+          .then((respuesta) => {
+            const filas = respuesta.datos || [];
+            let totalFicha = 0;
+            filas.forEach((p) => {
+              totalFicha += Number(p.aprendices);
+              const fila = document.createElement('tr');
+              fila.innerHTML = `<td>${p.ficha}</td><td>${p.aprendices}</td>`;
+              tablaFicha.appendChild(fila);
+            });
+            document.getElementById('total-participacion-ficha').textContent = totalFicha;
+          })
+          .catch((error) => HDCDM.ui.mostrarToast(error.message, 'error'));
+
+        // Registro de participación
+        function badgeEstado(estado) {
+          if (estado === 'Asistió') return '<span class="badge badge-registrado">Asistió</span>';
+          if (estado === 'No participó')
+            return '<span class="badge badge-noparticipo">No participó</span>';
+          return '<span class="badge badge-error">Error en código</span>';
+        }
+        const tablaReg = document.getElementById('tabla-registros-participacion');
+
+        function cargarRegistros() {
+          CDM.api
+            .participaciones({ limite: 50 })
+            .then((respuesta) => {
+              const registros = respuesta.datos || [];
+              tablaReg.innerHTML = '';
+              registros.forEach((r) => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+          <td><span class="fila-aprendiz"><span class="icono-persona" aria-hidden="true">&#128100;</span> ${r.aprendiz}</span></td>
+          <td>${r.documento}</td>
+          <td>${r.ficha || '-'}</td>
+          <td>${r.horas}</td>
+          <td>${badgeEstado(r.estado)}</td>
+          <td class="acciones-fila">
+            <button type="button" aria-label="Marcar como asistió a ${r.aprendiz}" data-editar="${r.id}">&#9998; Marcar asistió</button>
+            <button type="button" class="eliminar" aria-label="Anular registro de ${r.aprendiz}" data-anular="${r.id}">&#8856; Anular registro</button>
+          </td>`;
+                tablaReg.appendChild(fila);
+              });
+            })
+            .catch((error) => HDCDM.ui.mostrarToast(error.message, 'error'));
+        }
+        cargarRegistros();
+
+        tablaReg.addEventListener('click', async (e) => {
+          const editar = e.target.closest('[data-editar]');
+          const anular = e.target.closest('[data-anular]');
+          try {
+            if (editar) {
+              await CDM.api.cambiarEstadoParticipacion(editar.dataset.editar, 'Asistió');
+              HDCDM.ui.mostrarToast('Registro actualizado', 'exito');
+              cargarRegistros();
+            }
+            if (anular) {
+              if (!confirm('¿Deseas anular este registro de participación?')) return;
+              await CDM.api.cambiarEstadoParticipacion(anular.dataset.anular, 'No participó');
+              HDCDM.ui.mostrarToast('Registro anulado', 'exito');
+              cargarRegistros();
+            }
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        document.getElementById('form-filtros-participacion').addEventListener('submit', (e) => {
+          e.preventDefault();
+          cargarRegistros();
+          HDCDM.ui.mostrarToast(
+            'Resultados actualizados según los filtros seleccionados.',
+            'exito'
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

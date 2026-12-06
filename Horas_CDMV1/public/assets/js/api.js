@@ -98,7 +98,7 @@
     // --- Atajos por módulo ---
     registrar: (datos) => api.post('/auth/registro', datos),
     iniciarSesion: (correo, contrasena) => api.post('/auth/iniciar-sesion', { correo, contrasena }),
-    activarCuenta: (datos) => api.post('/auth/activar-cuenta', datos),
+    establecerContrasenaInicial: (datos) => api.post('/auth/establecer-contrasena', datos),
     solicitarRecuperacion: (correo) => api.post('/auth/recuperar-contrasena', { correo }),
     confirmarRecuperacion: (datos) => api.post('/auth/confirmar-recuperacion', datos),
     programas: () => api.get('/catalogos/programas'),
@@ -110,7 +110,6 @@
     usuarios: (query) => api.get('/usuarios', query),
     crearUsuario: (datos) => api.post('/usuarios', datos),
     actualizarUsuario: (id, datos) => api.put(`/usuarios/${id}`, datos),
-    cambiarEstadoUsuario: (id, estado) => api.patch(`/usuarios/${id}/estado`, { estado }),
     eliminarUsuario: (id) => api.del(`/usuarios/${id}`),
     aprendices: (query) => api.get('/aprendices', query),
     aprendiz: (id) => api.get(`/aprendices/${id}`),

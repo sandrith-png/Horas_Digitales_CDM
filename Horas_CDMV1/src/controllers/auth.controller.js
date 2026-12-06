@@ -9,8 +9,11 @@ const { exito } = require('../utils/respuesta');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const recuperacionModel = require('../models/recuperacion.model');
-const { enviarCodigoRecuperacion } = require('../services/correo.service');
-const env = require('../config/env');
+const {
+  enviarCodigoRecuperacion,
+  enviarCodigoEstablecerContrasena,
+} = require('../services/correo.service');
+const { crearCodigoRecuperacion } = require('../services/codigo-recuperacion.service');
 const logger = require('../utils/logger');
 const crypto = require('crypto');
 
@@ -22,9 +25,9 @@ const iniciarSesion = asyncHandler(async (req, res) => {
 
   const usuario = await usuarioModel.buscarPorCorreoConClave(correo);
   // Mensaje genérico: no revelamos si el correo existe o si falló la clave.
-  if (!usuario) throw ApiError.noAutorizado('Correo o contraseña incorrectos.');
-  if (!usuario.estado) throw ApiError.prohibido('Tu cuenta se encuentra inactiva.');
-
+  if (!usuario || !usuario.contrasena) {
+    throw ApiError.noAutorizado('Correo o contraseña incorrectos.');
+  }
   const coincide = await verificar(contrasena, usuario.contrasena);
   if (!coincide) throw ApiError.noAutorizado('Correo o contraseña incorrectos.');
 
@@ -59,21 +62,21 @@ const cambiarContrasena = asyncHandler(async (req, res) => {
   return exito(res, { mensaje: 'Contraseña actualizada correctamente.' });
 });
 
-const activarCuenta = asyncHandler(async (req, res) => {
+const establecerContrasenaInicial = asyncHandler(async (req, res) => {
   const usuario = await usuarioModel.buscarPorCorreoConClave(req.body.correo);
   if (!usuario || usuario.contrasena) {
-    throw ApiError.solicitudIncorrecta('El código de activación no es válido.');
+    throw ApiError.solicitudIncorrecta('El código para establecer la contraseña no es válido.');
   }
 
   const registro = await recuperacionModel.buscarVigente(usuario.id);
   const codigoHash = crypto.createHash('sha256').update(req.body.codigo).digest('hex');
   if (!registro || registro.codigoHash !== codigoHash) {
-    throw ApiError.solicitudIncorrecta('El código de activación no es válido o ya expiró.');
+    throw ApiError.solicitudIncorrecta('El código no es válido o ya expiró.');
   }
 
   await usuarioModel.actualizarContrasena(usuario.id, await cifrar(req.body.contrasenaNueva));
   await recuperacionModel.consumir(registro.id);
-  return exito(res, { mensaje: 'Cuenta activada correctamente. Ya puedes iniciar sesión.' });
+  return exito(res, { mensaje: 'Contraseña configurada correctamente. Ya puedes iniciar sesión.' });
 });
 
 /**
@@ -82,21 +85,19 @@ const activarCuenta = asyncHandler(async (req, res) => {
  */
 const solicitarRecuperacion = asyncHandler(async (req, res) => {
   const usuario = await usuarioModel.buscarPorCorreoConClave(req.body.correo);
-  const mensaje = 'Si el correo está registrado, te enviamos un código de recuperación.';
+  const mensaje = 'Solicitud procesada.';
 
-  if (usuario && usuario.estado) {
-    const codigo = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-    const codigoHash = crypto.createHash('sha256').update(codigo).digest('hex');
-    const expiraEn = new Date(Date.now() + env.PASSWORD_RESET_MINUTES * 60 * 1000);
-
-    await recuperacionModel.invalidarAnteriores(usuario.id);
-    await recuperacionModel.crear({ idUsuario: usuario.id, codigoHash, expiraEn });
+  if (usuario) {
+    const codigo = await crearCodigoRecuperacion(usuario.id);
     try {
       await enviarCodigoRecuperacion(usuario.correo, codigo);
+      logger.info('El servidor SMTP aceptó el correo de recuperación.');
     } catch (error) {
       // El envío de correo no debe romper el flujo ni revelar detalles del proveedor SMTP.
       logger.error('No fue posible enviar el correo de recuperación:', error.message);
     }
+  } else {
+    logger.info('Solicitud de recuperación sin cuenta asociada; no se envió correo.');
   }
 
   return exito(res, { mensaje });
@@ -139,13 +140,38 @@ const consultarAprendiz = asyncHandler(async (req, res) => {
 
 const registrar = asyncHandler(async (req, res) => {
   const contrasena = await cifrar(req.body.contrasena);
-  const idAprendiz = await aprendizModel.registrarCuenta({
+  const cuenta = await aprendizModel.registrarCuenta({
     ...req.body,
     contrasena,
   });
 
+  if (cuenta.requiereContrasenaInicial) {
+    const codigo = await crearCodigoRecuperacion(cuenta.idUsuario);
+    let correoEnviado = true;
+    let mensaje = 'Perfil vinculado. Revisa tu correo para configurar la contraseña.';
+
+    try {
+      await enviarCodigoEstablecerContrasena(cuenta.correo, codigo);
+    } catch (error) {
+      logger.error('No fue posible enviar el código inicial al aprendiz:', error.message);
+      correoEnviado = false;
+      mensaje =
+        'Perfil vinculado, pero no se pudo enviar el código. Usa la opción de recuperación de contraseña para solicitar otro.';
+    }
+
+    return exito(res, {
+      datos: {
+        idAprendiz: cuenta.idAprendiz,
+        correo: cuenta.correo,
+        requiereContrasenaInicial: true,
+        correoEnviado,
+      },
+      mensaje,
+    });
+  }
+
   return exito(res, {
-    datos: { idAprendiz },
+    datos: { idAprendiz: cuenta.idAprendiz },
     mensaje: 'Cuenta creada con éxito. Ahora puedes iniciar sesión.',
   });
 });
@@ -154,7 +180,7 @@ module.exports = {
   iniciarSesion,
   perfil,
   cambiarContrasena,
-  activarCuenta,
+  establecerContrasenaInicial,
   solicitarRecuperacion,
   confirmarRecuperacion,
   consultarAprendiz,

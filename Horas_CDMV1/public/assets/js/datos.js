@@ -7,13 +7,13 @@
 
   const semillaInicial = {
     aprendizActual: {
-      nombres: 'Aprendiz de prueba',
-      apellidos: 'Ejemplo',
+      nombres: 'Ana María',
+      apellidos: 'López',
       tipoDocumento: 'Cédula de Ciudadanía',
-      numeroDocumento: '9000000001',
+      numeroDocumento: '1.012.345.678',
       programa: 'Análisis y desarrollo de software',
       ficha: '3230984',
-      correo: 'aprendiz@example.com',
+      correo: 'ana.lopez@gmail.com',
       fechaInicioFicha: '25/07/2025',
       fechaFinFicha: '27/10/2027',
       horasAcumuladas: 18,
@@ -35,7 +35,7 @@
         descripcion: 'Actividad deportiva',
         fecha: '2026-06-10',
         horas: 8,
-        profesional: 'Profesional de prueba',
+        profesional: 'Laura Gómez',
         rolProfesional: 'Psicóloga',
       },
       {
@@ -44,7 +44,7 @@
         descripcion: 'Orientación psicológica',
         fecha: '2026-02-10',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'Carlos Ramírez',
         rolProfesional: 'Trabajador Social',
       },
       {
@@ -53,7 +53,7 @@
         descripcion: 'Prevención emocional',
         fecha: '2026-03-12',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'Laura Gómez',
         rolProfesional: 'Psicóloga',
       },
       {
@@ -62,7 +62,7 @@
         descripcion: 'Bienestar emocional',
         fecha: '2026-04-18',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'María Fernanda Ruiz',
         rolProfesional: 'Psicóloga',
       },
       {
@@ -71,7 +71,7 @@
         descripcion: 'Sensibilización',
         fecha: '2026-08-10',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'Carlos Ramírez',
         rolProfesional: 'Trabajador Social',
       },
       {
@@ -80,7 +80,7 @@
         descripcion: 'Promoción de salud',
         fecha: '2026-02-20',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'María Fernanda Ruiz',
         rolProfesional: 'Psicóloga',
       },
       {
@@ -89,7 +89,7 @@
         descripcion: 'Prevención y autocuidado',
         fecha: '2026-03-20',
         horas: 4,
-        profesional: 'Profesional de prueba',
+        profesional: 'Laura Gómez',
         rolProfesional: 'Psicóloga',
       },
     ],
@@ -119,7 +119,7 @@
       {
         nombre: 'Ana María López',
         tipoDoc: 'CC',
-        numDoc: '9.000.000.001',
+        numDoc: '1.012.345.678',
         programa: 'Análisis y Desarrollo de Software',
         fechaRegistro: '27/09/2025',
         estado: 'ACTIVO',
@@ -244,7 +244,7 @@
     registrosParticipacion: [
       {
         aprendiz: 'Ana María López',
-        numDoc: '9.000.000.001',
+        numDoc: '1.012.345.678',
         ficha: '3230984',
         horas: 2,
         estado: 'Registrado',
@@ -283,7 +283,7 @@
       certificadosGenerados: 15,
       actividadesRealizadas: 48,
       horasRegistradas: 236,
-      profesionalesActivos: 8,
+      profesionales: 8,
       certificados: [
         {
           aprendiz: 'Ana María López',
@@ -321,14 +321,14 @@
         { nombre: 'Otras actividades', valor: 6, color: '#c8c8c8' },
       ],
       actividadesPorProfesional: [
-        { profesional: 'Profesional de prueba', actividades: 12, horas: 56 },
-        { profesional: 'Profesional de prueba', actividades: 10, horas: 48 },
-        { profesional: 'Profesional de prueba', actividades: 9, horas: 44 },
-        { profesional: 'Profesional de prueba', actividades: 6, horas: 30 },
-        { profesional: 'Profesional de prueba', actividades: 5, horas: 24 },
-        { profesional: 'Profesional de prueba', actividades: 4, horas: 20 },
-        { profesional: 'Profesional de prueba', actividades: 2, horas: 8 },
-        { profesional: 'Profesional de prueba', actividades: 0, horas: 0 },
+        { profesional: 'Laura Gómez', actividades: 12, horas: 56 },
+        { profesional: 'Carlos Ramírez', actividades: 10, horas: 48 },
+        { profesional: 'María Fernanda Ruiz', actividades: 9, horas: 44 },
+        { profesional: 'Jorge Martínez', actividades: 6, horas: 30 },
+        { profesional: 'Diana Torres', actividades: 5, horas: 24 },
+        { profesional: 'Andrés Silva', actividades: 4, horas: 20 },
+        { profesional: 'Paola Mendoza', actividades: 2, horas: 8 },
+        { profesional: 'Sofía Hernández', actividades: 0, horas: 0 },
       ],
     },
   };

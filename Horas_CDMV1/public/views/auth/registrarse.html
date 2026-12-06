@@ -158,6 +158,14 @@
               administrador del sistema.</span
             >
           </div>
+          <div class="info-nota">
+            <span aria-hidden="true">&#9432;</span>
+            <span
+              >Si tu perfil de aprendiz ya está registrado, ingresa el mismo correo y documento;
+              recibirás un código para configurar tu contraseña. La contraseña de este formulario no
+              se usará para ese perfil.</span
+            >
+          </div>
 
           <div class="campo" style="display: flex; align-items: flex-start; gap: 8px">
             <input type="checkbox" id="aceptaTratamientoDatos" required style="margin-top: 4px" />
@@ -225,8 +233,21 @@
           };
 
           try {
-            await CDM.api.registrar(datosRegistro);
-            HDCDM.ui.mostrarToast('Cuenta creada con éxito. Ahora puedes iniciar sesión.', 'exito');
+            const respuesta = await CDM.api.registrar(datosRegistro);
+            const datos = respuesta.datos || {};
+            if (datos.requiereContrasenaInicial) {
+              HDCDM.ui.mostrarToast(respuesta.mensaje, datos.correoEnviado ? 'exito' : 'error');
+              if (datos.correoEnviado) {
+                setTimeout(() => {
+                  const destino = new URL('establecer-contrasena.html', window.location.href);
+                  destino.searchParams.set('correo', datos.correo);
+                  window.location.href = destino.toString();
+                }, 1300);
+              }
+              return;
+            }
+
+            HDCDM.ui.mostrarToast(respuesta.mensaje, 'exito');
             setTimeout(() => {
               window.location.href = 'iniciar-sesion.html';
             }, 1300);

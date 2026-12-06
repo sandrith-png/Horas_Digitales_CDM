@@ -27,11 +27,11 @@ router.patch(
   controlador.cambiarContrasena
 );
 router.post(
-  '/activar-cuenta',
+  '/establecer-contrasena',
   limitadorAuth,
-  reglas.reglasActivarCuenta,
+  reglas.reglasEstablecerContrasena,
   validar,
-  controlador.activarCuenta
+  controlador.establecerContrasenaInicial
 );
 router.post(
   '/recuperar-contrasena',

@@ -49,8 +49,8 @@ async function verificarToken(req, _res, next) {
 
   try {
     const usuario = await usuarioModel.buscarPorId(claims.id);
-    if (!usuario || !usuario.estado) {
-      return next(ApiError.noAutorizado('La cuenta no existe o está inactiva.'));
+    if (!usuario) {
+      return next(ApiError.noAutorizado('La cuenta no existe.'));
     }
     req.usuario = usuario;
     return next();

@@ -119,8 +119,8 @@
                 <div class="icono-stat" style="background: var(--teal)" aria-hidden="true">
                   &#128101;
                 </div>
-                <div class="valor" id="valor-profesionales-activos"></div>
-                <div class="etiqueta">Profesionales activos<br />en el periodo</div>
+                <div class="valor" id="valor-profesionales"></div>
+                <div class="etiqueta">Profesionales<br />registrados</div>
               </div>
             </div>
 
@@ -195,7 +195,7 @@
         document.getElementById('valor-actividades-realizadas').textContent =
           r.actividadesRealizadas;
         document.getElementById('valor-horas-registradas').textContent = r.horasRegistradas;
-        document.getElementById('valor-profesionales-activos').textContent = r.profesionalesActivos;
+        document.getElementById('valor-profesionales').textContent = r.profesionales;
 
         const tablaCert = document.getElementById('tabla-certificados');
         r.certificados.forEach((c) => {
@@ -297,7 +297,7 @@
               `Certificados generados: ${r.certificadosGenerados}`,
               `Actividades realizadas: ${r.actividadesRealizadas}`,
               `Horas registradas: ${r.horasRegistradas}`,
-              `Profesionales activos: ${r.profesionalesActivos}`,
+              `Profesionales registrados: ${r.profesionales}`,
             ];
             resumen.forEach((linea) => {
               doc.text(`• ${linea}`, margen, y);
@@ -336,7 +336,11 @@
                 doc.addPage();
                 y = 50;
               }
-              doc.text(`${p.profesional} — ${p.actividades} actividades — ${p.horas} horas`, margen, y);
+              doc.text(
+                `${p.profesional} — ${p.actividades} actividades — ${p.horas} horas`,
+                margen,
+                y
+              );
               y += 14;
             });
             y += 10;

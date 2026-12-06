@@ -13,7 +13,6 @@ const SELECT_BASE = `
          u.documento    AS documento,
          u.cargo        AS cargo,
          u.correo       AS correo,
-         u.estado       AS estado,
          u.id_rol       AS idRol,
          r.nombre_rol   AS rol
     FROM usuario u
@@ -31,7 +30,6 @@ async function buscarPorCorreoConClave(correo) {
             u.cargo       AS cargo,
             u.correo      AS correo,
             u.contrasena  AS contrasena,
-            u.estado      AS estado,
             u.id_rol      AS idRol,
             r.nombre_rol  AS rol
        FROM usuario u
@@ -61,7 +59,7 @@ async function contar() {
 
 async function crear({ nombre, documento, cargo, correo, contrasena, idRol }) {
   const resultado = await consultar(
-    'INSERT INTO usuario (nombre, documento, cargo, correo, contrasena, estado, id_rol) VALUES (?, ?, ?, ?, ?, 1, ?)',
+    'INSERT INTO usuario (nombre, documento, cargo, correo, contrasena, id_rol) VALUES (?, ?, ?, ?, ?, ?)',
     [nombre, documento || null, cargo || null, correo, contrasena || null, idRol]
   );
   return buscarPorId(resultado.insertId);
@@ -77,11 +75,6 @@ async function actualizar(id, { nombre, documento, cargo, correo, idRol }) {
 
 async function actualizarContrasena(id, contrasena) {
   await consultar('UPDATE usuario SET contrasena = ? WHERE id_usuario = ?', [contrasena, id]);
-}
-
-async function cambiarEstado(id, estado) {
-  await consultar('UPDATE usuario SET estado = ? WHERE id_usuario = ?', [estado ? 1 : 0, id]);
-  return buscarPorId(id);
 }
 
 async function eliminar(id) {
@@ -107,7 +100,6 @@ module.exports = {
   crear,
   actualizar,
   actualizarContrasena,
-  cambiarEstado,
   eliminar,
   permisosDeRol,
 };

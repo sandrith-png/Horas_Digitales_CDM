@@ -90,9 +90,16 @@
             <div class="panel-titulo">
               <div>
                 <h2>Usuarios internos</h2>
-                <p class="descripcion-panel">Administra el acceso de administradores y profesionales de bienestar.</p>
+                <p class="descripcion-panel">
+                  Administra el acceso de administradores y profesionales de bienestar.
+                </p>
               </div>
-              <button type="button" class="btn btn-primario" id="btn-nuevo-usuario" data-abrir-modal="modal-nuevo-usuario">
+              <button
+                type="button"
+                class="btn btn-primario"
+                id="btn-nuevo-usuario"
+                data-abrir-modal="modal-nuevo-usuario"
+              >
                 + Nuevo usuario
               </button>
             </div>
@@ -102,7 +109,6 @@
                   <th>Nombre</th>
                   <th>Correo electrónico</th>
                   <th>Rol</th>
-                  <th>Estado</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -115,10 +121,14 @@
 
     <div class="modal-fondo" id="modal-nuevo-usuario">
       <div class="modal" style="max-width: 520px">
-        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">
+          &times;
+        </button>
         <div class="icono-modal" aria-hidden="true">&#128100;</div>
         <h2>Nuevo usuario interno</h2>
-        <p class="subtitulo-modal">Crea una cuenta para un administrador o profesional de bienestar.</p>
+        <p class="subtitulo-modal">
+          Crea una cuenta para un administrador o profesional de bienestar.
+        </p>
         <form id="form-nuevo-usuario" novalidate>
           <div class="form-grid">
             <div class="campo">
@@ -172,7 +182,10 @@
             </div>
             <p class="error-msg">Selecciona un rol válido.</p>
           </div>
-          <p class="info-nota"><span aria-hidden="true">&#9432;</span> Enviaremos un código de seis dígitos al correo para que la persona cree su contraseña.</p>
+          <p class="info-nota">
+            <span aria-hidden="true">&#9432;</span> Enviaremos un código de seis dígitos al correo
+            para que la persona cree su contraseña.
+          </p>
           <button type="submit" class="btn btn-primario" style="width: 100%">Crear usuario</button>
         </form>
       </div>
@@ -180,10 +193,14 @@
 
     <div class="modal-fondo" id="modal-editar-usuario">
       <div class="modal" style="max-width: 520px">
-        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">
+          &times;
+        </button>
         <div class="icono-modal" aria-hidden="true">&#9998;</div>
         <h2>Editar usuario interno</h2>
-        <p class="subtitulo-modal">Actualiza los datos del administrador o profesional de bienestar.</p>
+        <p class="subtitulo-modal">
+          Actualiza los datos del administrador o profesional de bienestar.
+        </p>
         <form id="form-editar-usuario" novalidate>
           <div class="campo">
             <label for="nombreUsuarioEditar">Nombre completo <span class="req">*</span></label>
@@ -194,7 +211,9 @@
             <p class="error-msg">Indica el nombre.</p>
           </div>
           <div class="campo">
-            <label for="documentoUsuarioEditar">Número de documento <span class="req">*</span></label>
+            <label for="documentoUsuarioEditar"
+              >Número de documento <span class="req">*</span></label
+            >
             <div class="input-grupo">
               <span class="icono" aria-hidden="true">&#128203;</span>
               <input type="text" id="documentoUsuarioEditar" required inputmode="numeric" />
@@ -227,7 +246,9 @@
             </div>
             <p class="error-msg">Selecciona un rol válido.</p>
           </div>
-          <button type="submit" class="btn btn-primario" style="width: 100%">Guardar cambios</button>
+          <button type="submit" class="btn btn-primario" style="width: 100%">
+            Guardar cambios
+          </button>
         </form>
       </div>
     </div>
@@ -257,7 +278,6 @@
             ['Cargo', usuario.cargo],
             ['Rol', usuario.rol],
             ['Correo electrónico', usuario.correo],
-            ['Estado', usuario.estado ? 'Activo' : 'Inactivo'],
           ];
           const contenedor = document.getElementById('perfil-info-profesional');
           contenedor.innerHTML = '';
@@ -279,14 +299,12 @@
           <td>${usuario.nombre}</td>
           <td>${usuario.correo || '—'}</td>
           <td><span class="badge badge-activo">${usuario.rol}</span></td>
-          <td><span class="badge ${usuario.estado ? 'badge-activo' : 'badge-error'}">${usuario.estado ? 'Activo' : 'Inactivo'}</span></td>
           <td class="acciones-fila">
             <button type="button" aria-label="Editar ${usuario.nombre}" data-editar="${usuario.id}">&#9998; Editar</button>
             ${
               esUsuarioActual
                 ? '<span class="subtitulo-modal" style="font-size:0.78rem">Tu cuenta</span>'
-                : `<button type="button" data-estado="${usuario.id}" data-estado-actual="${usuario.estado ? 1 : 0}">${usuario.estado ? '&#128683; Deshabilitar' : '&#9989; Habilitar'}</button>
-            <button type="button" class="eliminar" aria-label="Eliminar ${usuario.nombre}" data-eliminar="${usuario.id}">&#128465; Eliminar</button>`
+                : `<button type="button" class="eliminar" aria-label="Eliminar ${usuario.nombre}" data-eliminar="${usuario.id}">&#128465; Eliminar</button>`
             }
           </td>`;
             cuerpoUsuarios.appendChild(fila);
@@ -337,7 +355,7 @@
           evento.preventDefault();
           if (!HDCDM.ui.validarFormulario(formulario)) return;
           try {
-            await CDM.api.crearUsuario({
+            const respuesta = await CDM.api.crearUsuario({
               nombre: `${document.getElementById('nombresUsuario').value.trim()} ${document.getElementById('apellidosUsuario').value.trim()}`,
               documento: document.getElementById('documentoUsuario').value.trim(),
               cargo: document.getElementById('cargoUsuario').value.trim(),
@@ -347,7 +365,10 @@
             document.getElementById('modal-nuevo-usuario').classList.remove('abierto');
             formulario.reset();
             await recargarUsuarios();
-            HDCDM.ui.mostrarToast('Usuario creado correctamente.', 'exito');
+            HDCDM.ui.mostrarToast(
+              respuesta.mensaje || 'Usuario creado correctamente.',
+              respuesta.datos.correoEnviado ? 'exito' : 'error'
+            );
           } catch (error) {
             HDCDM.ui.mostrarToast(error.message, 'error');
           }
@@ -355,7 +376,6 @@
 
         cuerpoUsuarios.addEventListener('click', async (evento) => {
           const botonEditar = evento.target.closest('[data-editar]');
-          const botonEstado = evento.target.closest('[data-estado]');
           const botonEliminar = evento.target.closest('[data-eliminar]');
           const fila = evento.target.closest('tr');
           const usuario = fila ? JSON.parse(fila.dataset.usuario) : null;
@@ -371,22 +391,13 @@
             modalEditar.classList.add('abierto');
           }
 
-          if (botonEstado) {
-            const idUsuario = botonEstado.dataset.estado;
-            const estadoActual = botonEstado.dataset.estadoActual === '1';
-            const accion = estadoActual ? 'deshabilitar' : 'habilitar';
-            if (!confirm(`¿Deseas ${accion} a "${usuario.nombre}"?`)) return;
-            try {
-              await CDM.api.cambiarEstadoUsuario(idUsuario, !estadoActual);
-              HDCDM.ui.mostrarToast(`Usuario ${estadoActual ? 'deshabilitado' : 'habilitado'} correctamente.`, 'exito');
-              await recargarUsuarios();
-            } catch (error) {
-              HDCDM.ui.mostrarToast(error.message, 'error');
-            }
-          }
-
           if (botonEliminar) {
-            if (!confirm(`¿Deseas eliminar definitivamente a "${usuario.nombre}"? Esta acción no se puede deshacer.`)) return;
+            if (
+              !confirm(
+                `¿Deseas eliminar definitivamente a "${usuario.nombre}"? Esta acción no se puede deshacer.`
+              )
+            )
+              return;
             try {
               await CDM.api.eliminarUsuario(botonEliminar.dataset.eliminar);
               HDCDM.ui.mostrarToast('Usuario eliminado correctamente.', 'exito');

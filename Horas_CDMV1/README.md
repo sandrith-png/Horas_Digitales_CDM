@@ -88,6 +88,10 @@ Desde phpMyAdmin o la consola de MySQL:
 mysql -u root -p < database/horas_bienestar_cdm.sql
 ```
 
+En una base de datos existente, después de respaldarla, ejecuta una sola vez
+`database/migrations/20261206_eliminar_estado_usuario.sql` para retirar la columna
+obsoleta `usuario.estado`.
+
 El volcado `horas_bienestar_cdm.sql` crea la base de datos, las tablas del modelo, los campos de usuarios internos, los códigos de validación de actividades, la recuperación de contraseñas, las llaves foráneas y los datos de prueba.
 
 ### 4. Configurar las variables de entorno
@@ -96,7 +100,9 @@ El volcado `horas_bienestar_cdm.sql` crea la base de datos, las tablas del model
 cp .env.example .env        # en Windows: copy .env.example .env
 ```
 
-Edita `.env` con los datos de tu servidor MySQL y genera una clave JWT real:
+Edita `.env` con los datos de tu servidor MySQL, configura `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` y `SMTP_FROM` para el proveedor de correo,
+y genera una clave JWT real:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -110,6 +116,36 @@ npm start       # producción
 ```
 
 Abre <http://localhost:3000>. La API responde en <http://localhost:3000/api/salud>.
+
+### 6. Publicar con Railway y Netlify
+
+Netlify publica el frontend estático y reenvía `/api/*` a una función proxy.
+Railway ejecuta Express y MySQL; la base de Railway no comparte datos
+automáticamente con la base local.
+
+1. En Railway, crea un proyecto desde el repositorio y agrega un servicio MySQL.
+   En el servicio de la aplicación, configura `DB_HOST`, `DB_PORT`, `DB_USER`,
+   `DB_PASSWORD` y `DB_NAME` con las variables privadas del servicio MySQL.
+2. Configura en la aplicación Railway `NODE_ENV=production`, `JWT_SECRET`,
+   `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`,
+   `SMTP_FROM` y `APP_URL=https://horas-digitales-cdm-459.netlify.app`.
+   Railway asigna `PORT`; no lo fijes manualmente.
+3. Inicializa la base MySQL de Railway con el esquema del proyecto y migra los
+   datos locales que realmente deban quedar en producción. No importes datos de
+   prueba ni contraseñas predeterminadas sin revisarlos y reemplazarlos.
+4. Genera un dominio público para el servicio Express. Verifica que
+   `https://<dominio-del-backend>/api/salud` responda correctamente.
+5. En Netlify, agrega la variable de entorno `BACKEND_URL` con la URL raíz del
+   servicio Railway, sin `/api` al final, y vuelve a publicar el sitio.
+   La función proxy la utiliza en tiempo de ejecución; no guardes claves en el
+   repositorio.
+6. Comprueba `https://horas-digitales-cdm-459.netlify.app/api/salud` y luego
+   prueba el inicio de sesión y la recuperación de contraseña.
+
+La cuenta de correo y el perfil del aprendiz también deben existir en la base
+de producción. El perfil que solo existe en XAMPP no se copia al crear Railway
+MySQL. Mantén las contraseñas de Railway y SMTP en las variables privadas de
+cada proveedor, nunca en `.env.example` ni en Git.
 
 ---
 
@@ -129,6 +165,9 @@ La meta institucional está fijada en **40 horas** (`HORAS_META` en `src/control
 
 - **Contraseñas cifradas** con bcrypt; el servicio detecta contraseñas heredadas en texto plano para facilitar la migración de los datos de prueba.
 - **JWT** con sólo el ID y rol en el payload; expira en 15 minutos y viaja en `Authorization: Bearer`.
+- **Recuperación de contraseña**: el código se envía por SMTP sólo cuando el correo existe; la respuesta es neutral para no revelar qué correos están registrados. Revisa la carpeta de spam; el servidor registra si SMTP aceptó el envío.
+- **Contraseña inicial de usuarios internos**: al crear un profesional o administrador, se envía un código temporal para que configure su contraseña.
+- **Vinculación de aprendices existentes**: el registro crea una cuenta de acceso cuando coinciden el correo y el documento del perfil previamente cargado; luego envía un código para definir la contraseña.
 - **Consultas parametrizadas** en todos los modelos: sin concatenación de entradas del usuario.
 - **Transacciones** en el registro de participación (participación + horas + firma se guardan juntos o no se guardan).
 - **Cabeceras de seguridad** con Helmet y política de contenido restrictiva.

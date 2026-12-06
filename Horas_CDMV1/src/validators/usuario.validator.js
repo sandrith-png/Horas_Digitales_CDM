@@ -27,9 +27,4 @@ const reglasCrear = [
 
 const reglasActualizar = [...reglasId, ...reglasCrear];
 
-const reglasEstado = [
-  ...reglasId,
-  body('estado').isBoolean().withMessage('El estado debe ser verdadero o falso.'),
-];
-
-module.exports = { reglasId, reglasCrear, reglasActualizar, reglasEstado };
+module.exports = { reglasId, reglasCrear, reglasActualizar };

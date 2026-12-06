@@ -72,7 +72,9 @@
           </div>
 
           <div class="campo">
-            <label for="claveConfirmar">Confirme la nueva contraseña <span class="req">*</span></label>
+            <label for="claveConfirmar"
+              >Confirme la nueva contraseña <span class="req">*</span></label
+            >
             <div class="input-grupo">
               <span class="icono" aria-hidden="true">&#128274;</span>
               <input
@@ -119,7 +121,7 @@
           try {
             const respuesta = await CDM.api.solicitarRecuperacion(correo);
             document.getElementById('estado-codigo').textContent = respuesta.mensaje;
-            HDCDM.ui.mostrarToast('Revisa tu correo electrónico.', 'exito');
+            HDCDM.ui.mostrarToast('Solicitud procesada.', 'exito');
           } catch (error) {
             boton.disabled = false;
             HDCDM.ui.mostrarToast(error.message, 'error');

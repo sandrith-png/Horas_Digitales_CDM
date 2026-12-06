@@ -87,7 +87,7 @@ const reglasConfirmarRecuperacion = [
     .withMessage('La nueva contraseña debe incluir al menos un número.'),
 ];
 
-const reglasActivarCuenta = [
+const reglasEstablecerContrasena = [
   body('correo').trim().isEmail().withMessage('Ingresa un correo válido.').normalizeEmail(),
   body('codigo')
     .trim()
@@ -110,5 +110,5 @@ module.exports = {
   reglasRegistro,
   reglasSolicitarRecuperacion,
   reglasConfirmarRecuperacion,
-  reglasActivarCuenta,
+  reglasEstablecerContrasena,
 };

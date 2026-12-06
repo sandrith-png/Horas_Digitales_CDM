@@ -9,7 +9,7 @@ async function resumenGeneral() {
         (SELECT COUNT(*) FROM certificado)                          AS certificadosGenerados,
         (SELECT COUNT(*) FROM actividad WHERE estado = 1)           AS actividadesRealizadas,
         (SELECT COALESCE(SUM(horas_aprobadas), 0) FROM registro_horas) AS horasRegistradas,
-        (SELECT COUNT(*) FROM usuario WHERE estado = 1 AND id_rol = 2) AS profesionalesActivos,
+        (SELECT COUNT(*) FROM usuario WHERE id_rol = 2) AS profesionales,
         (SELECT COUNT(*) FROM aprendiz WHERE estado = 1)            AS aprendicesActivos`);
   return filas[0];
 }

@@ -44,6 +44,73 @@ async function registrarCuenta({
   idPrograma,
 }) {
   return transaccion(async (conexion) => {
+    const [aprendicesPorDocumento] = await conexion.execute(
+      `SELECT id_aprendiz AS id, documento, nombres, apellidos, correo
+         FROM aprendiz WHERE documento = ? LIMIT 1`,
+      [documento]
+    );
+    const [aprendicesPorCorreo] = await conexion.execute(
+      `SELECT id_aprendiz AS id, documento, nombres, apellidos, correo
+         FROM aprendiz WHERE LOWER(TRIM(correo)) = LOWER(TRIM(?)) LIMIT 1`,
+      [correo]
+    );
+    const aprendizPorDocumento = aprendicesPorDocumento[0];
+    const aprendizPorCorreo = aprendicesPorCorreo[0];
+
+    if (aprendizPorDocumento || aprendizPorCorreo) {
+      if (
+        !aprendizPorDocumento ||
+        !aprendizPorCorreo ||
+        Number(aprendizPorDocumento.id) !== Number(aprendizPorCorreo.id)
+      ) {
+        const error = new Error('El documento y el correo no coinciden con el mismo perfil.');
+        error.code = 'ER_DUP_ENTRY';
+        throw error;
+      }
+
+      const [usuarioExistente] = await conexion.execute(
+        'SELECT id_usuario FROM usuario WHERE LOWER(TRIM(correo)) = LOWER(TRIM(?)) LIMIT 1',
+        [correo]
+      );
+      if (usuarioExistente[0]) {
+        const error = new Error('Ya existe una cuenta con ese correo.');
+        error.code = 'ER_DUP_ENTRY';
+        throw error;
+      }
+
+      const [roles] = await conexion.execute(
+        "SELECT id_rol FROM rol WHERE nombre_rol = 'Aprendiz' LIMIT 1"
+      );
+      if (!roles[0]) throw new Error('El rol Aprendiz no está configurado.');
+
+      const [usuario] = await conexion.execute(
+        `INSERT INTO usuario (nombre, correo, contrasena, id_rol)
+         VALUES (?, ?, NULL, ?)`,
+        [
+          `${aprendizPorDocumento.nombres} ${aprendizPorDocumento.apellidos}`.trim(),
+          correo,
+          roles[0].id_rol,
+        ]
+      );
+
+      return {
+        idAprendiz: aprendizPorDocumento.id,
+        idUsuario: usuario.insertId,
+        correo,
+        requiereContrasenaInicial: true,
+      };
+    }
+
+    const [usuarioExistente] = await conexion.execute(
+      'SELECT id_usuario FROM usuario WHERE LOWER(TRIM(correo)) = LOWER(TRIM(?)) LIMIT 1',
+      [correo]
+    );
+    if (usuarioExistente[0]) {
+      const error = new Error('El correo ya está registrado.');
+      error.code = 'ER_DUP_ENTRY';
+      throw error;
+    }
+
     let fichaId = idFicha;
     if (!fichaId && numeroFicha) {
       const [fichasPorNumero] = await conexion.execute(
@@ -75,30 +142,10 @@ async function registrarCuenta({
       }
     }
 
-    const [aprendices] = await conexion.execute(
-      'SELECT id_aprendiz AS id FROM aprendiz WHERE documento = ? OR correo = ? LIMIT 1',
-      [documento, correo]
-    );
-    if (aprendices[0]) {
-      const error = new Error('El documento o correo ya está registrado.');
-      error.code = 'ER_DUP_ENTRY';
-      throw error;
-    }
-
     const [roles] = await conexion.execute(
       "SELECT id_rol FROM rol WHERE nombre_rol = 'Aprendiz' LIMIT 1"
     );
     if (!roles[0]) throw new Error('El rol Aprendiz no está configurado.');
-
-    const [usuarioExistente] = await conexion.execute(
-      'SELECT id_usuario FROM usuario WHERE correo = ? LIMIT 1',
-      [correo]
-    );
-    if (usuarioExistente[0]) {
-      const error = new Error('El correo ya está registrado.');
-      error.code = 'ER_DUP_ENTRY';
-      throw error;
-    }
 
     if (fichaId) {
       const [fichas] = await conexion.execute(
@@ -117,12 +164,17 @@ async function registrarCuenta({
        VALUES (?, ?, ?, ?, 1, ?)`,
       [documento, nombres, apellidos, correo, fichaId || null]
     );
-    await conexion.execute(
-      `INSERT INTO usuario (nombre, correo, contrasena, estado, id_rol)
-       VALUES (?, ?, ?, 1, ?)`,
+    const [usuario] = await conexion.execute(
+      `INSERT INTO usuario (nombre, correo, contrasena, id_rol)
+       VALUES (?, ?, ?, ?)`,
       [`${nombres} ${apellidos}`, correo, contrasena, roles[0].id_rol]
     );
-    return aprendizResult.insertId;
+    return {
+      idAprendiz: aprendizResult.insertId,
+      idUsuario: usuario.insertId,
+      correo,
+      requiereContrasenaInicial: false,
+    };
   });
 }
 

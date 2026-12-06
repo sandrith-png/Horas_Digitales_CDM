@@ -15,18 +15,31 @@ El token de acceso contiene únicamente el ID y el rol del usuario y expira a lo
 
 ## Autenticación — `/auth`
 
-| Método | Ruta                          | Acceso      | Descripción                        |
-| ------ | ----------------------------- | ----------- | ---------------------------------- |
-| POST   | `/auth/iniciar-sesion`        | Público     | Devuelve token, usuario y permisos |
-| GET    | `/auth/perfil`                | Autenticado | Datos del usuario de la sesión     |
-| PATCH  | `/auth/contrasena`            | Autenticado | Cambia la contraseña               |
-| GET    | `/auth/aprendices/:documento` | Público     | Consulta básica de un aprendiz     |
+| Método | Ruta                           | Acceso      | Descripción                                                                            |
+| ------ | ------------------------------ | ----------- | -------------------------------------------------------------------------------------- |
+| POST   | `/auth/registro`               | Público     | Crea una cuenta; permite vincular un aprendiz existente si coincide correo y documento |
+| POST   | `/auth/iniciar-sesion`         | Público     | Devuelve token, usuario y permisos                                                     |
+| POST   | `/auth/establecer-contrasena`  | Público     | Define la contraseña inicial con el código enviado al crear un usuario interno         |
+| POST   | `/auth/recuperar-contrasena`   | Público     | Solicita por correo un código de recuperación                                          |
+| POST   | `/auth/confirmar-recuperacion` | Público     | Valida el código y establece una nueva contraseña                                      |
+| GET    | `/auth/perfil`                 | Autenticado | Datos del usuario de la sesión                                                         |
+| PATCH  | `/auth/contrasena`             | Autenticado | Cambia la contraseña                                                                   |
+| GET    | `/auth/aprendices/:documento`  | Público     | Consulta básica de un aprendiz                                                         |
 
 **POST `/auth/iniciar-sesion`**
 
 ```json
-{ "correo": "usuario@example.com", "contrasena": "123456" }
+{ "correo": "admin@sena.edu.co", "contrasena": "123456" }
 ```
+
+## Usuarios internos — `/usuarios`
+
+| Método | Ruta            | Acceso        | Descripción                                                     |
+| ------ | --------------- | ------------- | --------------------------------------------------------------- |
+| GET    | `/usuarios`     | Administrador | Lista usuarios internos                                         |
+| POST   | `/usuarios`     | Administrador | Crea un usuario y envía un código para configurar su contraseña |
+| PUT    | `/usuarios/:id` | Administrador | Actualiza los datos del usuario                                 |
+| DELETE | `/usuarios/:id` | Administrador | Elimina un usuario sin registros asociados                      |
 
 ---
 
@@ -73,7 +86,7 @@ El token de acceso contiene únicamente el ID y el rol del usuario y expira a lo
 | PATCH  | `/participaciones/:id/estado` | Administrador, Profesional | Corrige el estado y recalcula horas            |
 
 ```json
-{ "documento": "9000000001", "codigoActividad": "ACT001", "estado": "Asistió", "firma": "..." }
+{ "documento": "1001234567", "codigoActividad": "ACT001", "estado": "Asistió", "firma": "..." }
 ```
 
 Errores esperados: documento inexistente (404), actividad inválida o inactiva (404 / 403), participación duplicada (409).
@@ -82,26 +95,26 @@ Errores esperados: documento inexistente (404), actividad inválida o inactiva (
 
 ## Certificados — `/certificados`
 
-| Método | Ruta                                 | Acceso                     | Descripción                                        |
-| ------ | ------------------------------------ | -------------------------- | -------------------------------------------------- |
-| GET    | `/certificados`                      | Administrador, Profesional | Listado paginado                                   |
-| GET    | `/certificados/aprendiz/:idAprendiz` | Autenticado                | Certificados del aprendiz                          |
-| POST   | `/certificados`                      | Administrador, Profesional, Aprendiz | Emite el certificado si se alcanzaron las 40 horas |
-| GET    | `/certificados/:id/pdf`               | Administrador, Profesional, propio Aprendiz | Descarga el certificado en PDF |
+| Método | Ruta                                 | Acceso                                      | Descripción                                        |
+| ------ | ------------------------------------ | ------------------------------------------- | -------------------------------------------------- |
+| GET    | `/certificados`                      | Administrador, Profesional                  | Listado paginado                                   |
+| GET    | `/certificados/aprendiz/:idAprendiz` | Autenticado                                 | Certificados del aprendiz                          |
+| POST   | `/certificados`                      | Administrador, Profesional, Aprendiz        | Emite el certificado si se alcanzaron las 40 horas |
+| GET    | `/certificados/:id/pdf`              | Administrador, Profesional, propio Aprendiz | Descarga el certificado en PDF                     |
 
 ---
 
 ## Reportes — `/reportes`
 
-| Método | Ruta                         | Descripción                                                          |
-| ------ | ---------------------------- | -------------------------------------------------------------------- |
-| GET    | `/reportes/resumen`          | Certificados, actividades, horas, profesionales y aprendices activos |
-| GET    | `/reportes/profesionales`    | Actividades y horas por profesional                                  |
-| GET    | `/reportes/actividades`      | Participantes por actividad                                          |
-| GET    | `/reportes/fichas`           | Participación y horas por ficha                                      |
-| GET    | `/reportes/horas-aprendices` | Horas acumuladas por aprendiz                                        |
-| GET    | `/reportes/:reporte/exportar?formato=pdf` | Exporta un reporte en PDF                                      |
-| GET    | `/reportes/:reporte/exportar?formato=excel` | Exporta un reporte en Excel                                  |
+| Método | Ruta                                        | Descripción                                                                      |
+| ------ | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| GET    | `/reportes/resumen`                         | Certificados, actividades, horas, profesionales registrados y aprendices activos |
+| GET    | `/reportes/profesionales`                   | Actividades y horas por profesional                                              |
+| GET    | `/reportes/actividades`                     | Participantes por actividad                                                      |
+| GET    | `/reportes/fichas`                          | Participación y horas por ficha                                                  |
+| GET    | `/reportes/horas-aprendices`                | Horas acumuladas por aprendiz                                                    |
+| GET    | `/reportes/:reporte/exportar?formato=pdf`   | Exporta un reporte en PDF                                                        |
+| GET    | `/reportes/:reporte/exportar?formato=excel` | Exporta un reporte en Excel                                                      |
 
 Acceso: Administrador y Profesional Bienestar.
 

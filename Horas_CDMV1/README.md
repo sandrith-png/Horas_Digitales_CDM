@@ -124,9 +124,10 @@ Railway ejecuta Express y MySQL; la base de Railway no comparte datos
 automáticamente con la base local.
 
 El proyecto está dentro de la carpeta `Horas_CDMV1` del repositorio. Configura
-`Horas_CDMV1` como **Root Directory** del servicio Railway y como **Base
-directory** del sitio Netlify para que ambas plataformas encuentren sus archivos
-de configuración.
+`/Horas_CDMV1` como **Root Directory** y
+`/Horas_CDMV1/railway.json` como **Railway Config File** del servicio Railway.
+En Netlify, configura `Horas_CDMV1` como **Base directory** para que ambas
+plataformas encuentren sus archivos de configuración.
 
 1. En Railway, crea un proyecto desde el repositorio y agrega un servicio MySQL.
    En el servicio de la aplicación, configura `DB_HOST`, `DB_PORT`, `DB_USER`,

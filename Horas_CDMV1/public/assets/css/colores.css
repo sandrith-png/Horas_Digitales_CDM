@@ -1,0 +1,99 @@
+/* ============================================================
+   CDM Regis — Paleta de colores institucional
+   Fuente: Paleta_de_colores_del_backend.xlsx
+  
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Verdes: identidad SENA / CDM ---------- */
+  --verde: #39a900; /* Verde CDM — color institucional principal */
+  --verde-claro: #6ed600; /* Acciones y barras de progreso */
+  --verde-suave: #eaf6e3; /* Fondos de éxito / estado positivo */
+  --verde-hover: #2f8d00; /* Interacción: hover y focus del verde */
+  --verde-mockup: #8ee36f; /* Verde luminoso usado en las superficies del mockup */
+
+  /* ---------- Morados: color secundario ---------- */
+  --morado: #6b3ac2; /* Color secundario */
+  --morado-claro: #f1ecfb; /* Fondos secundarios */
+  --morado-hover: #582da3; /* Interacción: hover y focus del morado */
+  --lila-mockup: #b77be9; /* Lila de apoyo usado en las ondas del mockup */
+
+  /* ---------- Apoyo ---------- */
+  --azul: #3a6ff7; /* Información y enlaces */
+  --turquesa: #23afaf; /* Color de apoyo */
+
+  /* ---------- Estados de error ---------- */
+  --rojo: #d64545; /* Errores y eliminación */
+  --rojo-suave: #fcecec; /* Fondo de error */
+
+  /* ---------- Texto y superficies ---------- */
+  --texto: #26332a; /* Texto principal */
+  --texto-suave: #647067; /* Descripciones y texto secundario */
+  --borde: #dde5df; /* Separadores y bordes */
+  --fondo: #f7f9f7; /* Background general */
+  --blanco: #ffffff; /* Tarjetas */
+
+  /* ---------- Alias semánticos (usar en componentes) ---------- */
+  --color-primario: var(--verde);
+  --color-primario-hover: var(--verde-hover);
+  --color-secundario: var(--morado);
+  --color-secundario-hover: var(--morado-hover);
+  --color-exito: var(--verde);
+  --color-exito-fondo: var(--verde-suave);
+  --color-error: var(--rojo);
+  --color-error-fondo: var(--rojo-suave);
+  --color-info: var(--azul);
+
+  /* ---------- Gradientes de marca ---------- */
+  --gradiente-marca: linear-gradient(
+    135deg,
+    var(--verde-claro) 0%,
+    var(--turquesa) 55%,
+    var(--azul) 100%
+  );
+  --gradiente-primario: linear-gradient(135deg, var(--verde-claro), var(--verde));
+  --gradiente-secundario: linear-gradient(135deg, var(--morado), var(--azul));
+  --grad-verde-morado: linear-gradient(90deg, #44b908 0%, #6830c8 100%);
+  --grad-verde-morado-hover: linear-gradient(90deg, #389b06 0%, #5826a8 100%);
+  --grad-verde-solido: linear-gradient(90deg, var(--verde) 0%, #5ec700 100%);
+  --grad-morado-solido: linear-gradient(90deg, var(--morado) 0%, #854fe3 100%);
+
+  /* ---------- Sombras (derivadas del texto principal) ---------- */
+  --sombra: 0 8px 24px rgba(38, 51, 42, 0.1);
+  --sombra-suave: 0 2px 10px rgba(38, 51, 42, 0.06);
+  --sombra-elevada: 0 18px 40px rgba(38, 51, 42, 0.14);
+
+  /* ---------- Radios y tipografía ---------- */
+  --radio: 14px;
+  --radio-sm: 8px;
+  --radio-lg: 24px;
+  --fuente: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Aliases del sistema visual compartido. */
+  --color-verde-cdm: var(--verde);
+  --color-verde-claro: var(--verde-claro);
+  --color-verde-suave: var(--verde-suave);
+  --color-verde-hover: var(--verde-hover);
+  --color-morado: var(--morado);
+  --color-morado-claro: var(--morado-claro);
+  --color-morado-hover: var(--morado-hover);
+  --color-azul: var(--azul);
+  --color-turquesa: var(--turquesa);
+  --color-rojo: var(--rojo);
+  --color-rojo-suave: var(--rojo-suave);
+  --color-texto-main: var(--texto);
+  --color-texto-sec: var(--texto-suave);
+  --color-bordes: var(--borde);
+  --color-bg-general: var(--fondo);
+  --color-blanco: var(--blanco);
+  --radius-sm: var(--radio-sm);
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: var(--radio-lg);
+  --radius-pill: 9999px;
+  --shadow-card: 0 10px 25px -5px rgba(38, 51, 42, 0.05), 0 8px 10px -6px rgba(38, 51, 42, 0.03);
+  --shadow-modal: 0 20px 40px -10px rgba(107, 58, 194, 0.12), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --transicion-base: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

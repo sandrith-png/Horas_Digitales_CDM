@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CDM Regis — Horas Digitales CDM. Plataforma para el registro, validación y seguimiento de las horas de Bienestar de los aprendices del SENA Centro de Diseño y Metrología."
+    />
+    <title>CDM Regis | Horas Digitales — Centro de Diseño y Metrología</title>
+    <link rel="icon" href="assets/img/logo-cdm-regis.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/colores.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/publico.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="navbar navbar-fijo">
+      <a class="logo-area" href="index.html" aria-label="CDM Regis — Inicio">
+        <img
+          src="assets/img/cdm-regis.png"
+          alt="CDM Regis — Horas Digitales, Centro de Diseño y Metrología"
+        />
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul id="menu-principal">
+          <li><a href="#contenido-principal" class="activo">Inicio</a></li>
+          <li><a href="#bienestar">Bienestar</a></li>
+          <li><a href="#proposito">Misión y visión</a></li>
+          <li>
+            <a class="btn btn-secundario btn-nav" href="views/auth/iniciar-sesion.html"
+              >Iniciar sesión</a
+            >
+          </li>
+          <li>
+            <a class="btn btn-primario btn-nav" href="views/auth/registrarse.html">Registrarse</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- ============ Hero ============ -->
+      <section class="hero-wrap">
+        <div class="ondas" aria-hidden="true">
+          <svg viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0,520 C250,460 380,620 650,560 C900,500 1050,640 1200,580 L1200,700 L0,700 Z"
+              fill="var(--verde-suave)"
+            />
+            <path
+              d="M780,0 C950,40 1080,10 1200,60 L1200,300 C1050,250 920,300 800,230 C700,170 730,60 780,0 Z"
+              fill="var(--morado-claro)"
+              opacity="0.8"
+            />
+          </svg>
+        </div>
+
+        <div class="hero">
+          <p class="hero-etiqueta">SENA · Centro de Diseño y Metrología</p>
+          <h1>Gestiona tus horas de bienestar<br />de forma digital</h1>
+          <p class="hero-texto">
+            Registra, valida y consulta tu participación en las actividades de Bienestar al Aprendiz
+            desde un solo lugar.
+          </p>
+          <div class="acciones">
+            <a class="btn btn-primario" href="views/auth/iniciar-sesion.html">Iniciar sesión</a>
+            <a class="btn btn-secundario" href="views/auth/registrarse.html">Registrarse</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Áreas de bienestar ============ -->
+      <section id="bienestar" class="seccion" aria-labelledby="titulo-bienestar">
+        <div class="seccion-encabezado">
+          <h2 id="titulo-bienestar">Áreas de Bienestar del CDM</h2>
+          <p>
+            Las actividades de recreación, arte, cultura y deporte que ofrece el Centro de Diseño y
+            Metrología suman horas a tu proceso de formación integral.
+          </p>
+        </div>
+
+        <div class="grid-tarjetas">
+          <article class="tarjeta-area">
+            <img
+              src="assets/img/imagen (3).jpg"
+              alt="Actividades de recreación del Centro de Diseño y Metrología"
+              loading="lazy"
+            />
+            <div class="cuerpo">
+              <h3>Recreación</h3>
+              <p>
+                Jornadas de integración, juegos y espacios de esparcimiento que fortalecen la
+                convivencia entre aprendices.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta-area">
+            <img
+              src="assets/img/images (1).jpg"
+              alt="Actividades artísticas del Centro de Diseño y Metrología"
+              loading="lazy"
+            />
+            <div class="cuerpo">
+              <h3>Arte</h3>
+              <p>
+                Talleres de expresión artística, pintura, música y creación que potencian el talento
+                de la comunidad SENA.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta-area">
+            <img
+              src="assets/img/images (2).jpg"
+              alt="Actividades culturales del Centro de Diseño y Metrología"
+              loading="lazy"
+            />
+            <div class="cuerpo">
+              <h3>Cultura</h3>
+              <p>
+                Semanas culturales, festivales y encuentros que reconocen la identidad y la
+                diversidad regional.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta-area">
+            <img
+              src="assets/img/images (4).jpg"
+              alt="Actividades deportivas del Centro de Diseño y Metrología"
+              loading="lazy"
+            />
+            <div class="cuerpo">
+              <h3>Deporte</h3>
+              <p>
+                Torneos, campeonatos y actividad física que promueven hábitos saludables y trabajo
+                en equipo.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Misión y visión ============ -->
+      <section id="proposito" class="seccion seccion-alterna" aria-labelledby="titulo-proposito">
+        <div class="seccion-encabezado">
+          <h2 id="titulo-proposito">Nuestro propósito</h2>
+        </div>
+
+        <div class="grid-proposito">
+          <article class="tarjeta-proposito">
+            <span class="icono-proposito icono-mision" aria-hidden="true">&#127919;</span>
+            <h3>Misión</h3>
+            <p>
+              Facilitar la gestión digital, segura y eficiente de las horas de Bienestar,
+              garantizando el registro, validación y seguimiento de la participación de los
+              aprendices.
+            </p>
+          </article>
+
+          <article class="tarjeta-proposito">
+            <span class="icono-proposito icono-vision" aria-hidden="true">&#128302;</span>
+            <h3>Visión</h3>
+            <p>
+              Ser una solución digital de referencia en el CDM para la gestión de las horas de
+              Bienestar, contribuyendo a procesos institucionales más organizados, transparentes y
+              eficientes.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Pie de página ============ -->
+    <footer class="pie">
+      <div class="pie-contenido">
+        <div class="pie-marca-col">
+          <img
+            class="pie-logo"
+            src="assets/img/cdm-regis.png"
+            alt="CDM Regis — Horas Digitales CDM"
+          />
+          <p>Plataforma institucional para la gestión de las horas de Bienestar al Aprendiz.</p>
+        </div>
+
+        <nav class="pie-enlaces" aria-label="Enlaces del pie de página">
+          <h4>Accesos</h4>
+          <ul>
+            <li><a href="views/auth/iniciar-sesion.html">Iniciar sesión</a></li>
+            <li><a href="views/auth/registrarse.html">Registrarse</a></li>
+            <li><a href="views/auth/recuperar-contrasena.html">Recuperar contraseña</a></li>
+          </ul>
+        </nav>
+
+        <div class="pie-desarrollo">
+          <h4>Desarrollado por</h4>
+          <img
+            class="pie-trivales"
+            src="assets/img/trivales-develops.png"
+            alt="Trivales Develops — Soluciones de código que crecen con el futuro"
+          />
+          <p>Sandrith Gutiérrez — Trivales Develops</p>
+        </div>
+      </div>
+
+      <div class="pie-legal">
+        <p>Desarrollado por Sandrith Marcela Gutiérrez de Trivales Develops</p>
+        <p>
+          &copy; 2026 SENA Centro de Diseño y Metrología. Todos los derechos reservados. ·
+          <a href="privacidad.html">Política de privacidad y tratamiento de datos</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/landing.js"></script>
+  </body>
+</html>

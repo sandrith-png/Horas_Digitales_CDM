@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurar contraseña | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/publico.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#form-establecer">Saltar al formulario</a>
+    <div class="auth-fondo">
+      <div class="auth-tarjeta">
+        <header>
+          <img class="logo" src="../../assets/img/logo-cdm-regis.svg" alt="Horas Digitales CDM" />
+          <h1>Configurar contraseña</h1>
+          <div class="separador-puntos"><span></span><span></span><span></span></div>
+          <p class="subtitulo">Ingresa el código recibido por correo y crea tu contraseña.</p>
+        </header>
+
+        <form id="form-establecer" novalidate>
+          <div class="campo">
+            <label for="correo">Correo electrónico <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#9993;</span>
+              <input type="email" id="correo" required autocomplete="email" />
+            </div>
+            <p class="error-msg">Ingresa un correo válido.</p>
+          </div>
+          <div class="campo">
+            <label for="codigo">Código recibido por correo <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128273;</span>
+              <input
+                type="text"
+                id="codigo"
+                required
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="one-time-code"
+              />
+            </div>
+            <p class="error-msg">Ingresa el código de seis dígitos.</p>
+          </div>
+          <div class="campo">
+            <label for="contrasena">Nueva contraseña <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input
+                type="password"
+                id="contrasena"
+                data-rol="clave"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                &#128065;
+              </button>
+            </div>
+            <p class="error-msg">Usa al menos 8 caracteres, una letra y un número.</p>
+          </div>
+          <div class="campo">
+            <label for="confirmarContrasena">Confirmar contraseña <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128274;</span>
+              <input
+                type="password"
+                id="confirmarContrasena"
+                data-rol="confirmar-clave"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                &#128065;
+              </button>
+            </div>
+            <p class="error-msg">Las contraseñas no coinciden.</p>
+          </div>
+          <button type="submit" class="btn btn-primario" style="width: 100%">
+            Guardar contraseña
+          </button>
+          <p
+            id="mensaje-establecer"
+            role="alert"
+            aria-live="assertive"
+            style="display: none; margin: 12px 0 0; color: var(--rojo); text-align: center"
+          ></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const formulario = document.getElementById('form-establecer');
+        const mensaje = document.getElementById('mensaje-establecer');
+        const correoInicial = new URLSearchParams(window.location.search).get('correo');
+        if (correoInicial) document.getElementById('correo').value = correoInicial;
+
+        formulario.addEventListener('submit', async (evento) => {
+          evento.preventDefault();
+          mensaje.style.display = 'none';
+          if (!HDCDM.ui.validarFormulario(formulario)) return;
+          try {
+            await CDM.api.establecerContrasenaInicial({
+              correo: document.getElementById('correo').value.trim(),
+              codigo: document.getElementById('codigo').value.trim(),
+              contrasenaNueva: document.getElementById('contrasena').value,
+            });
+            HDCDM.ui.mostrarToast('Contraseña configurada correctamente.', 'exito');
+            setTimeout(() => {
+              window.location.href = 'iniciar-sesion.html';
+            }, 1000);
+          } catch (error) {
+            mensaje.textContent = error.message;
+            mensaje.style.display = 'block';
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

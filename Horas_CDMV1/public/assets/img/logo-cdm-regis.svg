@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" role="img" aria-label="Horas Digitales CDM">
+  <defs>
+    <linearGradient id="hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39A900"/>
+      <stop offset="0.5" stop-color="#23C8C8"/>
+      <stop offset="1" stop-color="#6B3AC2"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,4 88,26 88,70 50,92 12,70 12,26" fill="none" stroke="url(#hex)" stroke-width="4"/>
+  <circle cx="50" cy="22" r="9" fill="none" stroke="#39A900" stroke-width="3"/>
+  <path d="M46 22h8M50 18v8" stroke="#39A900" stroke-width="2"/>
+  <circle cx="26" cy="48" r="9" fill="none" stroke="#23C8C8" stroke-width="3"/>
+  <path d="M22 52l3-7 3 4 3-6" stroke="#23C8C8" stroke-width="2" fill="none"/>
+  <circle cx="74" cy="48" r="9" fill="none" stroke="#3A6FF7" stroke-width="3"/>
+  <path d="M70 51h8M74 47v8" stroke="#3A6FF7" stroke-width="2"/>
+  <circle cx="50" cy="74" r="9" fill="none" stroke="#6B3AC2" stroke-width="3"/>
+  <path d="M46 78l3-6 3 3 3-5" stroke="#6B3AC2" stroke-width="2" fill="none"/>
+  <text x="106" y="50" font-family="Poppins, Segoe UI, sans-serif" font-weight="800" font-size="30" fill="#1c2430">HORAS</text>
+  <text x="106" y="80" font-family="Poppins, Segoe UI, sans-serif" font-weight="800" font-size="30" fill="#39A900">DIGITALES<tspan font-size="16" fill="#6B3AC2" dx="6" dy="-3">CDM</tspan></text>
+  <text x="106" y="96" font-family="Poppins, Segoe UI, sans-serif" font-size="9" fill="#5b6573" letter-spacing="1">CENTRO DE DISEÑO Y METROLOGÍA</text>
+</svg>

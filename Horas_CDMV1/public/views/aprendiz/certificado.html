@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificado | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del aprendiz">
+          <a href="dashboard.html">
+            <span class="icono-nav" aria-hidden="true">&#9201;</span>
+            <span class="texto-nav">Registro de Horas</span>
+          </a>
+          <a href="registro-actividades.html">
+            <span class="icono-nav" aria-hidden="true">&#128197;</span>
+            <span class="texto-nav">Registro de actividades</span>
+          </a>
+          <a href="certificado.html" class="activo">
+            <span class="icono-nav" aria-hidden="true">&#128220;</span>
+            <span class="texto-nav">Certificado</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span>
+              Perfil de Aprendiz &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a>
+              <a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion">
+            <span aria-hidden="true">&#8618;</span> Cerrar sesión
+          </a>
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Certificado</h1>
+              <p class="descripcion">
+                Descarga tu certificado de participación una vez hayas completado las 40 horas
+                requeridas.
+              </p>
+            </div>
+          </div>
+
+          <section class="panel certificado-panel">
+            <div class="tarjeta-certificado" id="tarjeta-certificado">
+              <div class="icono-cert" aria-hidden="true">&#127891;</div>
+              <h2 id="titulo-certificado">¡Aún te faltan horas por completar!</h2>
+              <p id="texto-certificado">
+                Para poder descargar tu certificado de participación, debes completar 40 horas de
+                actividades.
+              </p>
+
+              <div class="progreso-certificado">
+                <span>Horas completadas</span>
+                <span id="texto-progreso">22 / 40 horas</span>
+              </div>
+              <div class="barra-progreso grande">
+                <span id="barra-certificado" style="width: 55%"></span>
+              </div>
+              <p class="faltan-horas" id="texto-faltan">
+                Te faltan 18 horas para obtener tu certificado.
+              </p>
+
+              <button
+                class="btn btn-secundario"
+                id="btn-descargar-certificado"
+                disabled
+                style="width: 100%"
+              >
+                &#11015; Descargar certificado
+              </button>
+            </div>
+            <p
+              style="
+                text-align: center;
+                font-size: 0.8rem;
+                color: var(--texto-suave);
+                margin-top: 18px;
+                display: flex;
+                gap: 6px;
+                justify-content: center;
+              "
+            >
+              <span aria-hidden="true">&#9432;</span> Una vez completes las 40 horas, el botón de
+              descarga se habilitará automáticamente.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        function formatearFechaLarga(fecha) {
+          const d = fecha ? new Date(fecha) : new Date();
+          return d.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function cargarImagen(url) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = url;
+          });
+        }
+
+        /** Genera el PDF del certificado con el mismo formato que Certificado_Horas_Bienestar_CDM.docx. */
+        async function generarCertificadoPDF({ aprendiz, certificado, horasAcumuladas }) {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'pt', format: 'letter', orientation: 'landscape' });
+          const ancho = doc.internal.pageSize.getWidth();
+          const alto = doc.internal.pageSize.getHeight();
+          const centroX = ancho / 2;
+
+          const verdeOscuro = [56, 118, 29];
+          const verdeClaro = [106, 168, 79];
+          const azulOscuro = [26, 34, 51];
+          const gris = [91, 100, 114];
+
+          doc.setDrawColor(...verdeClaro);
+          doc.setLineWidth(2);
+          doc.rect(24, 24, ancho - 48, alto - 48);
+          doc.setLineWidth(0.75);
+          doc.rect(32, 32, ancho - 64, alto - 64);
+
+          let y = 70;
+          try {
+            const logo = await cargarImagen('../../assets/img/cdm-regis.png');
+            const anchoLogo = 130;
+            const altoLogo = (logo.height / logo.width) * anchoLogo;
+            doc.addImage(logo, 'PNG', centroX - anchoLogo / 2, y - altoLogo + 10, anchoLogo, altoLogo);
+            y += 18;
+          } catch (_error) {
+            // Si el logo no carga, el certificado se genera igualmente solo con texto.
+          }
+
+          doc.setTextColor(...gris);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.text('SERVICIO NACIONAL DE APRENDIZAJE — SENA', centroX, y, { align: 'center' });
+          y += 14;
+          doc.text('Centro de Diseño y Metrología (CDM) · Programa de Bienestar al Aprendiz', centroX, y, {
+            align: 'center',
+          });
+
+          y += 40;
+          doc.setTextColor(...verdeOscuro);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(28);
+          doc.text('CERTIFICADO', centroX, y, { align: 'center' });
+
+          y += 22;
+          doc.setFontSize(13);
+          doc.setTextColor(...gris);
+          doc.text('DE CUMPLIMIENTO DE HORAS DE BIENESTAR AL APRENDIZ', centroX, y, { align: 'center' });
+
+          y += 34;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(11);
+          doc.setTextColor(...azulOscuro);
+          doc.text('El sistema Horas Digitales CDM hace constar que:', centroX, y, { align: 'center' });
+
+          y += 34;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(18);
+          doc.setTextColor(...verdeOscuro);
+          doc.text(`${aprendiz.nombres} ${aprendiz.apellidos}`.toUpperCase(), centroX, y, {
+            align: 'center',
+          });
+
+          y += 26;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(11);
+          doc.setTextColor(...azulOscuro);
+          doc.text(
+            `identificado(a) con CC n.º ${aprendiz.documento}, aprendiz del programa de formación`,
+            centroX,
+            y,
+            { align: 'center' }
+          );
+          y += 16;
+          doc.text(
+            `${aprendiz.programa || 'Sin programa asignado'} (ficha ${aprendiz.ficha || 'N/D'}),`,
+            centroX,
+            y,
+            { align: 'center' }
+          );
+
+          y += 26;
+          doc.text(
+            `cumplió satisfactoriamente con ${horasAcumuladas} HORAS de bienestar al aprendiz,`,
+            centroX,
+            y,
+            { align: 'center' }
+          );
+          y += 16;
+          doc.text(
+            `validadas y registradas hasta el ${formatearFechaLarga()}, conforme al reglamento vigente del SENA.`,
+            centroX,
+            y,
+            { align: 'center' }
+          );
+
+          y += 26;
+          doc.text(
+            `Se expide el presente certificado el ${formatearFechaLarga(certificado && certificado.fechaEmision)}.`,
+            centroX,
+            y,
+            { align: 'center' }
+          );
+
+          y += 44;
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(10);
+          doc.setTextColor(...gris);
+          doc.text('Firma Digital — Sistema Horas Digitales CDM', centroX, y, { align: 'center' });
+
+          const codigoVerificacion = `CDM-${String((certificado && certificado.id) || 0).padStart(
+            3,
+            '0'
+          )}-${aprendiz.id}${new Date().getFullYear()}`;
+          y += 16;
+          doc.setFont('helvetica', 'normal');
+          doc.text(`Código de verificación: ${codigoVerificacion}`, centroX, y, { align: 'center' });
+
+          const yPie = alto - 46;
+          doc.setFontSize(8);
+          doc.text(
+            doc.splitTextToSize(
+              'Este certificado fue generado por el sistema Horas Digitales CDM a partir de la información registrada por el Centro de Diseño y Metrología. Para validar su autenticidad, comunícate con tu profesional de Bienestar indicando el código de verificación.',
+              ancho - 160
+            ),
+            centroX,
+            yPie,
+            { align: 'center' }
+          );
+
+          doc.save(`Certificado_Horas_Bienestar_CDM_${aprendiz.documento}.pdf`);
+        }
+
+        function pintar(aprendiz, horasAcumuladas, horasMeta) {
+          const restantes = Math.max(horasMeta - horasAcumuladas, 0);
+          const completo = restantes === 0;
+
+          document.getElementById('texto-progreso').textContent =
+            `${horasAcumuladas} / ${horasMeta} horas`;
+          document.getElementById('barra-certificado').style.width =
+            Math.min((horasAcumuladas / horasMeta) * 100, 100) + '%';
+
+          const boton = document.getElementById('btn-descargar-certificado');
+          if (completo) {
+            document.getElementById('tarjeta-certificado').classList.add('listo');
+            document.getElementById('titulo-certificado').textContent =
+              '¡Felicitaciones, completaste tus horas!';
+            document.getElementById('texto-certificado').textContent =
+              'Tu certificado de participación ya está disponible para descarga.';
+            document.getElementById('texto-faltan').textContent =
+              'Ya puedes descargar tu certificado de participación.';
+            boton.disabled = false;
+            boton.classList.remove('btn-secundario');
+            boton.classList.add('btn-primario');
+            boton.addEventListener('click', async () => {
+              boton.disabled = true;
+              try {
+                let certificado = null;
+                if (aprendiz && aprendiz.id) {
+                  const respuesta = await CDM.api.emitirCertificado(aprendiz.id);
+                  certificado = respuesta.datos;
+                }
+                await generarCertificadoPDF({ aprendiz, certificado, horasAcumuladas });
+                HDCDM.ui.mostrarToast('Certificado generado correctamente.', 'exito');
+              } catch (error) {
+                HDCDM.ui.mostrarToast(error.message, 'error');
+              } finally {
+                boton.disabled = false;
+              }
+            });
+          } else {
+            document.getElementById('texto-faltan').textContent =
+              `Te faltan ${restantes} horas para obtener tu certificado.`;
+          }
+        }
+
+        try {
+          const perfil = await CDM.api.perfil();
+          const aprendiz = perfil.datos.aprendiz;
+          if (!aprendiz) throw new Error('SIN_APRENDIZ');
+          const resumen = await CDM.api.horasAprendiz(aprendiz.id);
+          pintar(aprendiz, resumen.datos.horasAcumuladas, resumen.datos.horasMeta);
+        } catch (_error) {
+          // Sin sesión de aprendiz disponible: usamos datos de demostración.
+          const datos = HDCDM.datos.obtenerDatos();
+          const a = datos.aprendizActual;
+          pintar(
+            {
+              id: null,
+              nombres: a.nombres,
+              apellidos: a.apellidos,
+              documento: a.numeroDocumento,
+              programa: a.programa,
+              ficha: a.ficha,
+            },
+            a.horasAcumuladas,
+            a.horasMeta
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

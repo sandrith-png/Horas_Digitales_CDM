@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Ilustración de actividades deportivas del CDM">
+<defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3A6FF7"/><stop offset="1" stop-color="#6B3AC2"/>
+</linearGradient>
+<linearGradient id="sd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#gd)"/>
+<path d="M0 340 C160 290 260 400 420 360 C560 325 660 400 800 360 L800 520 L0 520 Z" fill="#ffffff" opacity=".12"/>
+<path d="M0 410 C180 370 300 460 460 420 C610 383 700 450 800 420 L800 520 L0 520 Z" fill="#ffffff" opacity=".16"/>
+<rect width="800" height="260" fill="url(#sd)"/>
+<circle cx="286" cy="216" r="82" fill="#ffffff" opacity=".95"/>
+<path d="M286 150 l36 26 l-14 42 h-44 l-14 -42 Z" fill="#26332A" opacity=".85"/>
+<path d="M286 134 v16 M212 196 l32 12 M360 196 l-32 12 M244 282 l20 -36 M328 282 l-20 -36" stroke="#26332A" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<path d="M470 300 l0 -58 l-34 34 l-26 -22 l60 -70 l40 22 l34 -14 l14 30 l-52 24 l-4 54 Z" fill="#ffffff" opacity=".95"/>
+<circle cx="536" cy="132" r="24" fill="#ffffff" opacity=".95"/>
+<path d="M120 330 h560" stroke="#ffffff" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+<rect x="0" y="440" width="800" height="80" fill="#26332A" opacity=".55"/>
+<text x="40" y="492" font-family="Poppins, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Deporte</text>
+</svg>

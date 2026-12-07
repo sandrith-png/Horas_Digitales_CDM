@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programas de Formación | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registro de horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html" class="activo"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas</small></span
+            ></a
+          >
+          <a href="fichas.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span></a
+          >
+          <a href="reportes.html"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos">
+              <h1>Programas de Formación</h1>
+              <p class="descripcion">
+                Consulta los programas de formación disponibles en el sistema y gestiona la
+                información relacionada.
+              </p>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-titulo">
+              <h2>Lista de programas de formación</h2>
+              <button
+                type="button"
+                class="btn btn-secundario"
+                data-abrir-modal="modal-nuevo-programa"
+              >
+                + Nuevo programa
+              </button>
+            </div>
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Nombre del programa</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-programas"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+
+      <div class="modal-fondo" id="modal-nuevo-programa">
+        <div class="modal" style="max-width: 420px">
+          <button class="cerrar-modal" aria-label="Cerrar">&times;</button>
+          <div class="icono-modal" aria-hidden="true">&#128101;</div>
+          <h2>Agregar nuevo programa</h2>
+          <form id="form-nuevo-programa" novalidate>
+            <div class="campo">
+              <label for="nombrePrograma"
+                >Ingresa el nombre del nuevo programa <span class="req">*</span></label
+              >
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#127891;</span
+                ><input type="text" id="nombrePrograma" required />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+            <button type="submit" class="btn btn-primario" style="width: 100%">
+              Crear programa &#10132;
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-fondo" id="modal-editar-programa">
+        <div class="modal" style="max-width: 420px">
+          <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+          <div class="icono-modal" aria-hidden="true">&#9998;</div>
+          <h2>Editar programa</h2>
+          <p class="subtitulo-modal">Actualiza el nombre del programa seleccionado.</p>
+          <form id="form-editar-programa" novalidate>
+            <div class="campo">
+              <label for="nombreProgramaEditar">Nombre del programa <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#127891;</span>
+                <input type="text" id="nombreProgramaEditar" required />
+              </div>
+              <p class="error-msg">Indica el nombre del programa.</p>
+            </div>
+            <button type="submit" class="btn btn-primario" style="width: 100%">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let programaEditando = null;
+        const modalEdicion = document.getElementById('modal-editar-programa');
+        const formularioEdicion = document.getElementById('form-editar-programa');
+        const cuerpo = document.getElementById('cuerpo-programas');
+
+        async function cargarProgramas() {
+          try {
+            const respuesta = await CDM.api.programas();
+            renderizar(respuesta.datos || []);
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        }
+
+        function renderizar(programas) {
+          cuerpo.innerHTML = '';
+          programas.forEach((programa) => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+          <td><span class="fila-aprendiz"><span class="icono-persona" aria-hidden="true">&#127891;</span> ${programa.nombre}</span></td>
+          <td class="acciones-fila">
+            <button type="button" aria-label="Editar ${programa.nombre}" data-editar="${programa.id}">&#9998; Editar</button>
+            <button type="button" class="eliminar" aria-label="Eliminar ${programa.nombre}" data-eliminar="${programa.id}">&#128465; Eliminar</button>
+          </td>`;
+            fila.dataset.nombre = programa.nombre;
+            cuerpo.appendChild(fila);
+          });
+        }
+
+        cargarProgramas();
+
+        cuerpo.addEventListener('click', async (e) => {
+          const eliminar = e.target.closest('[data-eliminar]');
+          const editar = e.target.closest('[data-editar]');
+          if (eliminar) {
+            const nombre = eliminar.closest('tr').dataset.nombre;
+            if (!confirm(`¿Deseas eliminar el programa "${nombre}"?`)) return;
+            try {
+              await CDM.api.eliminarPrograma(eliminar.dataset.eliminar);
+              HDCDM.ui.mostrarToast('Programa eliminado', 'exito');
+              cargarProgramas();
+            } catch (error) {
+              HDCDM.ui.mostrarToast(error.message, 'error');
+            }
+          }
+          if (editar) {
+            programaEditando = editar.dataset.editar;
+            document.getElementById('nombreProgramaEditar').value = editar.closest('tr').dataset.nombre || '';
+            modalEdicion.classList.add('abierto');
+          }
+        });
+
+        formularioEdicion.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (programaEditando === null || !HDCDM.ui.validarFormulario(formularioEdicion)) return;
+          const nombre = document.getElementById('nombreProgramaEditar').value.trim();
+          try {
+            await CDM.api.actualizarPrograma(programaEditando, { nombre });
+            modalEdicion.classList.remove('abierto');
+            programaEditando = null;
+            formularioEdicion.reset();
+            HDCDM.ui.mostrarToast('Programa actualizado correctamente.', 'exito');
+            cargarProgramas();
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        document.getElementById('form-nuevo-programa').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const form = e.target;
+          if (!HDCDM.ui.validarFormulario(form)) return;
+          const nombre = document.getElementById('nombrePrograma').value.trim();
+          try {
+            await CDM.api.crearPrograma({ nombre });
+            document.getElementById('modal-nuevo-programa').classList.remove('abierto');
+            form.reset();
+            HDCDM.ui.mostrarToast('Programa agregado correctamente', 'exito');
+            cargarProgramas();
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrarse | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/publico.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#form-registro">Saltar al formulario</a>
+    <div class="auth-fondo">
+      <div class="auth-tarjeta ancho">
+        <header>
+          <img class="logo" src="../../assets/img/logo-cdm-regis.svg" alt="Horas Digitales CDM" />
+          <h1>Registrarse</h1>
+          <div class="separador-puntos"><span></span><span></span><span></span></div>
+          <p class="subtitulo">Completa todos los campos para crear tu cuenta</p>
+        </header>
+
+        <form id="form-registro" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="nombres">Nombres <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128100;</span>
+                <input type="text" id="nombres" name="nombres" required autocomplete="given-name" />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+
+            <div class="campo">
+              <label for="apellidos">Apellidos <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128100;</span>
+                <input
+                  type="text"
+                  id="apellidos"
+                  name="apellidos"
+                  required
+                  autocomplete="family-name"
+                />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+
+            <div class="campo">
+              <label for="tipoDocumento">Tipo de documento <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128203;</span>
+                <select id="tipoDocumento" name="tipoDocumento" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Cédula de Ciudadanía</option>
+                  <option>Tarjeta de Identidad</option>
+                  <option>Cédula de Extranjería</option>
+                  <option>Pasaporte</option>
+                </select>
+              </div>
+              <p class="error-msg">Selecciona un tipo de documento.</p>
+            </div>
+
+            <div class="campo">
+              <label for="numeroDocumento">Número de documento <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128203;</span>
+                <input
+                  type="text"
+                  id="numeroDocumento"
+                  name="numeroDocumento"
+                  required
+                  inputmode="numeric"
+                />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+
+            <div class="campo">
+              <label for="programaFormacion"
+                >Programa de formación <span class="req">*</span></label
+              >
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#127891;</span>
+                <select id="programaFormacion" name="programaFormacion" required>
+                  <option value="">Selecciona tu programa</option>
+                </select>
+              </div>
+              <p class="error-msg">Selecciona tu programa de formación.</p>
+            </div>
+
+            <div class="campo">
+              <label for="numeroFicha">Número de ficha <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128101;</span>
+                <input
+                  type="text"
+                  id="numeroFicha"
+                  name="numeroFicha"
+                  required
+                  inputmode="numeric"
+                />
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+
+            <div class="campo correo-completo">
+              <label for="correo">Correo electrónico <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#9993;</span>
+                <input type="email" id="correo" name="correo" required autocomplete="email" />
+              </div>
+              <p class="error-msg">Ingresa un correo electrónico válido.</p>
+            </div>
+
+            <div class="campo">
+              <label for="clave">Contraseña <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128274;</span>
+                <input
+                  type="password"
+                  id="clave"
+                  name="clave"
+                  data-rol="clave"
+                  required
+                  autocomplete="new-password"
+                />
+                <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                  &#128065;
+                </button>
+              </div>
+              <p class="error-msg">Este campo es obligatorio.</p>
+            </div>
+
+            <div class="campo">
+              <label for="confirmarClave">Confirmar contraseña <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128274;</span>
+                <input
+                  type="password"
+                  id="confirmarClave"
+                  name="confirmarClave"
+                  data-rol="confirmar-clave"
+                  required
+                  autocomplete="new-password"
+                />
+                <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                  &#128065;
+                </button>
+              </div>
+              <p class="error-msg">Las contraseñas no coinciden.</p>
+            </div>
+          </div>
+
+          <div class="info-nota">
+            <span aria-hidden="true">&#9432;</span>
+            <span
+              >La información ingresada, en caso de ser incorrecta, solo podrá ser modificada por el
+              administrador del sistema.</span
+            >
+          </div>
+          <div class="info-nota">
+            <span aria-hidden="true">&#9432;</span>
+            <span
+              >Si tu perfil de aprendiz ya está registrado, ingresa el mismo correo y documento;
+              recibirás un código para configurar tu contraseña. La contraseña de este formulario no
+              se usará para ese perfil.</span
+            >
+          </div>
+
+          <div class="campo" style="display: flex; align-items: flex-start; gap: 8px">
+            <input type="checkbox" id="aceptaTratamientoDatos" required style="margin-top: 4px" />
+            <label for="aceptaTratamientoDatos" style="font-weight: 400">
+              Acepto la
+              <a href="../../privacidad.html" target="_blank" class="btn-texto"
+                >política de privacidad y tratamiento de datos personales</a
+              >. <span class="req">*</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primario" style="width: 100%">
+            Registrarse &#10132;
+          </button>
+        </form>
+
+        <p class="auth-pie">
+          ¿Ya tienes una cuenta? <a href="iniciar-sesion.html" class="btn-texto">Inicia sesión</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const select = document.getElementById('programaFormacion');
+        try {
+          const respuestaProgramas = await CDM.api.programas();
+          respuestaProgramas.datos.forEach((programa) => {
+            const opt = document.createElement('option');
+            opt.value = programa.id;
+            opt.textContent = programa.nombre;
+            select.appendChild(opt);
+          });
+        } catch (_error) {
+          HDCDM.ui.mostrarToast('No fue posible cargar los programas de formación.', 'error');
+          return;
+        }
+
+        const form = document.getElementById('form-registro');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!HDCDM.ui.validarFormulario(form)) {
+            HDCDM.ui.mostrarToast('Revisa los campos marcados en rojo.', 'error');
+            return;
+          }
+          if (!document.getElementById('aceptaTratamientoDatos').checked) {
+            HDCDM.ui.mostrarToast(
+              'Debes aceptar la política de tratamiento de datos para continuar.',
+              'error'
+            );
+            return;
+          }
+          const datosRegistro = {
+            nombres: document.getElementById('nombres').value.trim(),
+            apellidos: document.getElementById('apellidos').value.trim(),
+            documento: document.getElementById('numeroDocumento').value.trim(),
+            correo: document.getElementById('correo').value.trim(),
+            contrasena: document.getElementById('clave').value,
+            numeroFicha: document.getElementById('numeroFicha').value.trim(),
+            idPrograma: document.getElementById('programaFormacion').value,
+          };
+
+          try {
+            const respuesta = await CDM.api.registrar(datosRegistro);
+            const datos = respuesta.datos || {};
+            if (datos.requiereContrasenaInicial) {
+              HDCDM.ui.mostrarToast(respuesta.mensaje, datos.correoEnviado ? 'exito' : 'error');
+              if (datos.correoEnviado) {
+                setTimeout(() => {
+                  const destino = new URL('establecer-contrasena.html', window.location.href);
+                  destino.searchParams.set('correo', datos.correo);
+                  window.location.href = destino.toString();
+                }, 1300);
+              }
+              return;
+            }
+
+            HDCDM.ui.mostrarToast(respuesta.mensaje, 'exito');
+            setTimeout(() => {
+              window.location.href = 'iniciar-sesion.html';
+            }, 1300);
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message || 'No fue posible crear la cuenta.', 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

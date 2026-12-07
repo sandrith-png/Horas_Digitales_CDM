@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil del Profesional | Horas Digitales CDM</title>
+    <link rel="stylesheet" href="../../assets/css/colores.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img
+            src="../../assets/img/logo-cdm-regis.svg"
+            alt="Horas Digitales CDM"
+            style="height: 48px"
+          />
+        </div>
+        <nav aria-label="Navegación del profesional">
+          <a href="participacion.html"
+            ><span class="icono-nav" aria-hidden="true">&#128100;</span
+            ><span class="texto-nav"
+              >Participación<small>Validar códigos y registrar horas</small></span
+            ></a
+          >
+          <a href="registro-actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#9989;</span
+            ><span class="texto-nav"
+              >Registro de actividades<small>Crear actividades</small></span
+            ></a
+          >
+          <a href="actividades.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav"
+              >Actividades<small>Consultar y gestionar actividades</small></span
+            ></a
+          >
+          <a href="aprendices.html"
+            ><span class="icono-nav" aria-hidden="true">&#128101;</span
+            ><span class="texto-nav"
+              >Aprendices<small>Gestionar aprendices registrados</small></span
+            ></a
+          >
+          <a href="programas.html"
+            ><span class="icono-nav" aria-hidden="true">&#127891;</span
+            ><span class="texto-nav"
+              >Programas de formación<small>Gestionar programas disponibles</small></span
+            ></a
+          >
+          <a href="fichas.html"
+            ><span class="icono-nav" aria-hidden="true">&#128203;</span
+            ><span class="texto-nav">Fichas<small>Gestionar fichas de formación</small></span></a
+          >
+          <a href="reportes.html"
+            ><span class="icono-nav" aria-hidden="true">&#128200;</span
+            ><span class="texto-nav">Reportes<small>Gestionar y consultar reportes</small></span></a
+          >
+        </nav>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <button class="menu-movil" aria-label="Abrir menú">&#9776;</button>
+          <div class="menu-perfil">
+            <button type="button" aria-haspopup="true">
+              <span class="avatar" aria-hidden="true">&#128100;</span> Perfil de Profesional &#9662;
+            </button>
+            <div class="dropdown">
+              <a href="perfil.html">Ver perfil</a><a href="../../index.html">Cerrar sesión</a>
+            </div>
+          </div>
+          <a href="../../index.html" class="btn-cerrar-sesion"
+            ><span aria-hidden="true">&#8618;</span> Cerrar sesión</a
+          >
+        </header>
+
+        <main id="contenido-principal" class="contenido">
+          <div class="encabezado-pagina">
+            <div class="textos"><h1>Perfil del profesional</h1></div>
+          </div>
+
+          <section class="panel">
+            <div class="perfil-info" id="perfil-info-profesional"></div>
+          </section>
+
+          <section class="panel" id="panel-usuarios-internos">
+            <div class="panel-titulo">
+              <div>
+                <h2>Usuarios internos</h2>
+                <p class="descripcion-panel">
+                  Administra el acceso de administradores y profesionales de bienestar.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primario"
+                id="btn-nuevo-usuario"
+                data-abrir-modal="modal-nuevo-usuario"
+              >
+                + Nuevo usuario
+              </button>
+            </div>
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Correo electrónico</th>
+                  <th>Rol</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-usuarios"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-nuevo-usuario">
+      <div class="modal" style="max-width: 520px">
+        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">
+          &times;
+        </button>
+        <div class="icono-modal" aria-hidden="true">&#128100;</div>
+        <h2>Nuevo usuario interno</h2>
+        <p class="subtitulo-modal">
+          Crea una cuenta para un administrador o profesional de bienestar.
+        </p>
+        <form id="form-nuevo-usuario" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="nombresUsuario">Nombres <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128100;</span>
+                <input type="text" id="nombresUsuario" required autocomplete="given-name" />
+              </div>
+              <p class="error-msg">Indica los nombres.</p>
+            </div>
+            <div class="campo">
+              <label for="apellidosUsuario">Apellidos <span class="req">*</span></label>
+              <div class="input-grupo">
+                <span class="icono" aria-hidden="true">&#128100;</span>
+                <input type="text" id="apellidosUsuario" required autocomplete="family-name" />
+              </div>
+              <p class="error-msg">Indica los apellidos.</p>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="documentoUsuario">Número de documento <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128203;</span>
+              <input type="text" id="documentoUsuario" required inputmode="numeric" />
+            </div>
+            <p class="error-msg">Indica un documento válido.</p>
+          </div>
+          <div class="campo">
+            <label for="cargoUsuario">Cargo <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128188;</span>
+              <input type="text" id="cargoUsuario" required autocomplete="organization-title" />
+            </div>
+            <p class="error-msg">Indica el cargo.</p>
+          </div>
+          <div class="campo">
+            <label for="correoUsuario">Correo electrónico <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#9993;</span>
+              <input type="email" id="correoUsuario" required autocomplete="email" />
+            </div>
+            <p class="error-msg">Ingresa un correo válido.</p>
+          </div>
+          <div class="campo">
+            <label for="rolUsuario">Rol <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128220;</span>
+              <select id="rolUsuario" required>
+                <option value="">Selecciona un rol</option>
+              </select>
+            </div>
+            <p class="error-msg">Selecciona un rol válido.</p>
+          </div>
+          <p class="info-nota">
+            <span aria-hidden="true">&#9432;</span> Enviaremos un código de seis dígitos al correo
+            para que la persona cree su contraseña.
+          </p>
+          <button type="submit" class="btn btn-primario" style="width: 100%">Crear usuario</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-editar-usuario">
+      <div class="modal" style="max-width: 520px">
+        <button class="cerrar-modal" type="button" data-cerrar-modal aria-label="Cerrar">
+          &times;
+        </button>
+        <div class="icono-modal" aria-hidden="true">&#9998;</div>
+        <h2>Editar usuario interno</h2>
+        <p class="subtitulo-modal">
+          Actualiza los datos del administrador o profesional de bienestar.
+        </p>
+        <form id="form-editar-usuario" novalidate>
+          <div class="campo">
+            <label for="nombreUsuarioEditar">Nombre completo <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128100;</span>
+              <input type="text" id="nombreUsuarioEditar" required />
+            </div>
+            <p class="error-msg">Indica el nombre.</p>
+          </div>
+          <div class="campo">
+            <label for="documentoUsuarioEditar"
+              >Número de documento <span class="req">*</span></label
+            >
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128203;</span>
+              <input type="text" id="documentoUsuarioEditar" required inputmode="numeric" />
+            </div>
+            <p class="error-msg">Indica un documento válido.</p>
+          </div>
+          <div class="campo">
+            <label for="cargoUsuarioEditar">Cargo <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128188;</span>
+              <input type="text" id="cargoUsuarioEditar" required />
+            </div>
+            <p class="error-msg">Indica el cargo.</p>
+          </div>
+          <div class="campo">
+            <label for="correoUsuarioEditar">Correo electrónico <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#9993;</span>
+              <input type="email" id="correoUsuarioEditar" required />
+            </div>
+            <p class="error-msg">Ingresa un correo válido.</p>
+          </div>
+          <div class="campo">
+            <label for="rolUsuarioEditar">Rol <span class="req">*</span></label>
+            <div class="input-grupo">
+              <span class="icono" aria-hidden="true">&#128220;</span>
+              <select id="rolUsuarioEditar" required>
+                <option value="">Selecciona un rol</option>
+              </select>
+            </div>
+            <p class="error-msg">Selecciona un rol válido.</p>
+          </div>
+          <button type="submit" class="btn btn-primario" style="width: 100%">
+            Guardar cambios
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../assets/js/datos.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/validation.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const panelUsuarios = document.getElementById('panel-usuarios-internos');
+        const botonNuevo = document.getElementById('btn-nuevo-usuario');
+        const formulario = document.getElementById('form-nuevo-usuario');
+        const selectorRol = document.getElementById('rolUsuario');
+        const cuerpoUsuarios = document.getElementById('cuerpo-usuarios');
+        const modalEditar = document.getElementById('modal-editar-usuario');
+        const formularioEditar = document.getElementById('form-editar-usuario');
+        const selectorRolEditar = document.getElementById('rolUsuarioEditar');
+        let usuarioSesionId = null;
+        let usuarioEditandoId = null;
+        let listaRoles = [];
+
+        function renderPerfil(usuario) {
+          const campos = [
+            ['Nombre', usuario.nombre],
+            ['Número de documento', usuario.documento],
+            ['Cargo', usuario.cargo],
+            ['Rol', usuario.rol],
+            ['Correo electrónico', usuario.correo],
+          ];
+          const contenedor = document.getElementById('perfil-info-profesional');
+          contenedor.innerHTML = '';
+          campos.forEach(([etiqueta, valor]) => {
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `<label>${etiqueta}</label><div class="valor-perfil">${valor || '—'}</div>`;
+            contenedor.appendChild(item);
+          });
+        }
+
+        function renderUsuarios(usuarios) {
+          cuerpoUsuarios.innerHTML = '';
+          usuarios.forEach((usuario) => {
+            const esUsuarioActual = Number(usuario.id) === Number(usuarioSesionId);
+            const fila = document.createElement('tr');
+            fila.dataset.usuario = JSON.stringify(usuario);
+            fila.innerHTML = `
+          <td>${usuario.nombre}</td>
+          <td>${usuario.correo || '—'}</td>
+          <td><span class="badge badge-activo">${usuario.rol}</span></td>
+          <td class="acciones-fila">
+            <button type="button" aria-label="Editar ${usuario.nombre}" data-editar="${usuario.id}">&#9998; Editar</button>
+            ${
+              esUsuarioActual
+                ? '<span class="subtitulo-modal" style="font-size:0.78rem">Tu cuenta</span>'
+                : `<button type="button" class="eliminar" aria-label="Eliminar ${usuario.nombre}" data-eliminar="${usuario.id}">&#128465; Eliminar</button>`
+            }
+          </td>`;
+            cuerpoUsuarios.appendChild(fila);
+          });
+        }
+
+        async function recargarUsuarios() {
+          const usuariosRespuesta = await CDM.api.usuarios({ limite: 100 });
+          renderUsuarios(usuariosRespuesta.datos || []);
+        }
+
+        function llenarSelectorRoles(selector) {
+          selector.innerHTML = '<option value="">Selecciona un rol</option>';
+          listaRoles
+            .filter((rol) => ['Administrador', 'Profesional Bienestar'].includes(rol.nombre))
+            .forEach((rol) => {
+              const opcion = document.createElement('option');
+              opcion.value = rol.id;
+              opcion.textContent = rol.nombre;
+              selector.appendChild(opcion);
+            });
+        }
+
+        try {
+          const perfilRespuesta = await CDM.api.perfil();
+          const usuarioActual = perfilRespuesta.datos.usuario;
+          usuarioSesionId = usuarioActual.id;
+          renderPerfil(usuarioActual);
+          if (usuarioActual.rol !== 'Administrador') {
+            panelUsuarios.hidden = true;
+            return;
+          }
+
+          const [usuariosRespuesta, rolesRespuesta] = await Promise.all([
+            CDM.api.usuarios({ limite: 100 }),
+            CDM.api.roles(),
+          ]);
+          listaRoles = rolesRespuesta.datos || [];
+          renderUsuarios(usuariosRespuesta.datos || []);
+          llenarSelectorRoles(selectorRol);
+        } catch (error) {
+          panelUsuarios.hidden = true;
+          HDCDM.ui.mostrarToast(error.message, 'error');
+          return;
+        }
+
+        formulario.addEventListener('submit', async (evento) => {
+          evento.preventDefault();
+          if (!HDCDM.ui.validarFormulario(formulario)) return;
+          try {
+            const respuesta = await CDM.api.crearUsuario({
+              nombre: `${document.getElementById('nombresUsuario').value.trim()} ${document.getElementById('apellidosUsuario').value.trim()}`,
+              documento: document.getElementById('documentoUsuario').value.trim(),
+              cargo: document.getElementById('cargoUsuario').value.trim(),
+              correo: document.getElementById('correoUsuario').value.trim(),
+              idRol: Number(selectorRol.value),
+            });
+            document.getElementById('modal-nuevo-usuario').classList.remove('abierto');
+            formulario.reset();
+            await recargarUsuarios();
+            HDCDM.ui.mostrarToast(
+              respuesta.mensaje || 'Usuario creado correctamente.',
+              respuesta.datos.correoEnviado ? 'exito' : 'error'
+            );
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+
+        cuerpoUsuarios.addEventListener('click', async (evento) => {
+          const botonEditar = evento.target.closest('[data-editar]');
+          const botonEliminar = evento.target.closest('[data-eliminar]');
+          const fila = evento.target.closest('tr');
+          const usuario = fila ? JSON.parse(fila.dataset.usuario) : null;
+
+          if (botonEditar && usuario) {
+            usuarioEditandoId = usuario.id;
+            document.getElementById('nombreUsuarioEditar').value = usuario.nombre || '';
+            document.getElementById('documentoUsuarioEditar').value = usuario.documento || '';
+            document.getElementById('cargoUsuarioEditar').value = usuario.cargo || '';
+            document.getElementById('correoUsuarioEditar').value = usuario.correo || '';
+            llenarSelectorRoles(selectorRolEditar);
+            selectorRolEditar.value = usuario.idRol || '';
+            modalEditar.classList.add('abierto');
+          }
+
+          if (botonEliminar) {
+            if (
+              !confirm(
+                `¿Deseas eliminar definitivamente a "${usuario.nombre}"? Esta acción no se puede deshacer.`
+              )
+            )
+              return;
+            try {
+              await CDM.api.eliminarUsuario(botonEliminar.dataset.eliminar);
+              HDCDM.ui.mostrarToast('Usuario eliminado correctamente.', 'exito');
+              await recargarUsuarios();
+            } catch (error) {
+              HDCDM.ui.mostrarToast(error.message, 'error');
+            }
+          }
+        });
+
+        formularioEditar.addEventListener('submit', async (evento) => {
+          evento.preventDefault();
+          if (!usuarioEditandoId || !HDCDM.ui.validarFormulario(formularioEditar)) return;
+          try {
+            await CDM.api.actualizarUsuario(usuarioEditandoId, {
+              nombre: document.getElementById('nombreUsuarioEditar').value.trim(),
+              documento: document.getElementById('documentoUsuarioEditar').value.trim(),
+              cargo: document.getElementById('cargoUsuarioEditar').value.trim(),
+              correo: document.getElementById('correoUsuarioEditar').value.trim(),
+              idRol: Number(selectorRolEditar.value),
+            });
+            modalEditar.classList.remove('abierto');
+            usuarioEditandoId = null;
+            HDCDM.ui.mostrarToast('Usuario actualizado correctamente.', 'exito');
+            await recargarUsuarios();
+          } catch (error) {
+            HDCDM.ui.mostrarToast(error.message, 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
